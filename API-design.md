@@ -161,7 +161,8 @@ This is how you define a query using mixins:
 
 ```C++
 /** Implements the opaque xrb_accounts_pending_query */
-struct accounts_pending_query : public query_accounts, public query_blocks, public query_threshold
+struct accounts_pending_query 
+    : public query_accounts, public query_blocks, public query_threshold
 {
     virtual result* execute ()
     {
