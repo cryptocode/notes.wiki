@@ -133,7 +133,7 @@ The C implementation switches to RAII based C++ as soon as possible. The opaque 
 
 For instance, `xrb_query_accounts_add` gets an opaque `xrb_query`, which is dynamically casted to `query_accounts`, a mix-in class that holds a list of accounts. This mix-in can be used in any query that expects accounts.
 
-The implementation for adding accounts to queries is thus as simple as:
+The implementation for adding accounts to *any* query is thus as simple as:
 
 ```
 void xrb_query_accounts_add (xrb_session * session_a, struct xrb_query * query_a, const char* account_a)
