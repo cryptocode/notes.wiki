@@ -1,6 +1,8 @@
 # Overview
 
-This document proposes a C API for RaiBlocks that covers everything the current RPC protocol does. The point of the C API is to provide a secure and portable way to embed a RaiBlocks node into a hosting application. 
+This document proposes a C API for RaiBlocks that will cover everything the current RPC protocol does. 
+
+The point of the C API is to provide a secure, fast and portable way to embed a RaiBlocks node into a hosting application. The RPC interface can eventually be implemented in terms of this API, for clients who still want to use that.
 
 The end product for users are static and dynamic libraries, and a single C11 header file.
 
