@@ -36,7 +36,13 @@ An important consideration is making the api easy to evolve.
 
 Since a good C api only expose functions and opaque pointers (to avoid ABI issues), the only way to evolve is to add more functions, often resulting in dubious naming schemes and complex semantics.
 
-(Exposing structs for direct access is a can of worms, since struct layout may change, ABI issues due to compiler differences, etc)
+```
+// Simple to implement, but hard to map to FFI, and the API "fixed in plastic". 
+// What if we want to remove, change or add parameters?
+struct* xrb_pending_result = xrb_accounts_pending (session, (char**) account_list, block_count, threshold);
+```
+
+Als Exposing structs for direct access is a can of worms, since struct layout may change, and ABI issues due to compiler differences.
 
 This proposal tries to be as flexible as the JSON-based RPC api, while staying
 reasonably type safe.
