@@ -9,7 +9,7 @@ The hosting application first establishes a session. All API calls takes an `xrb
 A session can potentially be created in a number of ways, but typically through starting a node daemon:
 
 ```
-    xrb_session* session  = xrb_node_daemon (data_path);
+xrb_session* session  = xrb_node_daemon (data_path);
 ```
 
 The session is closed (to release resources) by calling `xrb_session_close (session)`
@@ -49,7 +49,7 @@ Let's look at an example, namely getting pending account blocks.
 First we create a query. All queries return xrb_query*
 
 ```
-    xrb_query* q = xrb_query_accounts_pending (session);
+xrb_query* q = xrb_query_accounts_pending (session);
 ```
 
 Next we use a generic function to add accounts to the query. It's important to
@@ -57,31 +57,45 @@ note that this function works for *any* query accepting accounts. It's a
 programming error to attempt this call on non-supported queries.
 
 ```
-    xrb_query_accounts_add(session, q, "xrb_a12fed...");
-    xrb_query_accounts_add(session, q, "xrb_bffec0...");
-    ...
+xrb_query_accounts_add(session, q, "xrb_a12fed...");
+xrb_query_accounts_add(session, q, "xrb_bffec0...");
+```
+
+Let's set the optional threshold value as well:
+
+```
+xrb_query_threshold_set (session, q, "1000000000000000000000000");
 ```
 
 Now that our query is built, let's execute it to get the result:
 
 ```
-    xrb_result* res = xrb_execute(session, q);
+xrb_result* res = xrb_execute(session, q);
 ```
 
 And, just as with the query, we can now use generic accessors to pull out
 the data.
 
-    xrb_blocks* blocks = xrb_res_blocks (session);
+```
+xrb_blocks* blocks = xrb_res_blocks (session);
+// ... more accessor calls here to get the data
+xrb_release (session, blocks);
+```
 
 Again, this function works for *any* query returning blocks.
 
 Finally, we release any resources allocated by the query and result objects.
 
-    xrb_release(session, q)
-    xrb_release(session, res);
+```
+xrb_release(session, q);
+xrb_release(session, res);
+```
 
 To implement this efficiently, the C++ side utilize mixin classes for generic
 accessors, and the command pattern for the execution.
+
+Adding query options to the API thus never breaks existing clients, as long as the queries are designed
+to be backwards compatible.
 
 ## Error handling
 
