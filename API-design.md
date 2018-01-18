@@ -12,7 +12,7 @@ The hosting application first establishes a session. All API calls takes an `xrb
 
 A session can potentially be created in a number of ways, but typically through starting a node daemon:
 
-```
+```C++
 xrb_session* session = xrb_node_daemon (data_path);
 ```
 
@@ -25,7 +25,7 @@ An important consideration is making the api easy to evolve.
 
 Since a good C api only expose functions and opaque pointers (to avoid ABI issues), the only way to evolve is to add more functions, often resulting in dubious naming schemes and complex semantics.
 
-```
+```C++
 // Simple to implement, but hard to map to FFI, and the API "fixed in plastic". 
 // What if we want to remove, change or add parameters?
 struct* xrb_pending_result 
@@ -51,7 +51,7 @@ Let's look at an example, namely getting pending account blocks.
 
 First we create a query. All queries return xrb_query*
 
-```
+```C++
 xrb_query* q = xrb_query_accounts_pending (session);
 ```
 
