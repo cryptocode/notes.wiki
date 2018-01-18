@@ -39,6 +39,7 @@ struct* xrb_pending_result
 
 Using structs in the API is opening a can of worms, since struct layouts may change, there are ABI issues due to compiler differences, and it's very easy to leak abstractions.
 
+## Flexibility through queries and accessors
 This proposal tries to be as flexible as the JSON-based RPC api, while staying
 reasonably type safe.
 
