@@ -25,6 +25,8 @@ An important consideration is making the api easy to evolve.
 
 Since a good C api only expose functions and opaque pointers (to avoid ABI issues), the only way to evolve is to add more functions, often resulting in dubious naming schemes and complex semantics.
 
+It's tempting to expose functions like this:
+
 ```C++
 // Simple to implement, but hard to map to FFI, and the API "fixed in plastic". 
 // What if we want to remove, change or add parameters?
