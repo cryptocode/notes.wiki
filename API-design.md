@@ -2,6 +2,8 @@
 
 This document proposes a C API for RaiBlocks that covers everything the current RPC protocol does. The point of the C API is to provide a secure and portable way to embed a RaiBlocks node into a hosting application. 
 
+The end product for consumers of the API are static and dynamic libraries, and a single C11 header file.
+
 ## Sessions
 
 The hosting application first establishes a session. All API calls takes an `xrb_session` parameter (an opaque pointer), allowing the api implementation to keep track of resources. Passing this explicitly allows clients to have multiple sessions going at the same time.
