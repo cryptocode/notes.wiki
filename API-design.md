@@ -169,3 +169,11 @@ xrb_result* res = xrb_execute (session, my_pending_query);
 ...the implementation polymorphically calls `accounts_pending_query#execute`.
 
 Which explains why we can have a single `xrb_execute` API to cover all queries.
+
+## File structure
+
+* Everything sits in rai/api
+* A public `api.h` C11 header for consumers
+* A `private.hpp` which is shared between API implementation files
+* One file per category of API functions, such as accounts.cpp, blocks.cpp, etc. This division corresponds to the categorization of the RPC queries. Better than a single 5000+ line file.
+
