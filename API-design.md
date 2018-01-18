@@ -179,7 +179,7 @@ xrb_result* res = xrb_execute (session, my_pending_query);
 
 Which explains why we can have a single `xrb_execute` API to cover all queries.
 
-## File structure
+## File layout
 
 * Everything sits in rai/api
 * A public `api.h` C11 header for consumers
