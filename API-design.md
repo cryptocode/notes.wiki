@@ -65,20 +65,20 @@ xrb_query_accounts_add (session, q, "xrb_bffec0...");
 
 Let's set the optional threshold value as well:
 
-```
+```C++
 xrb_query_threshold_set (session, q, "1000000000000000000000000");
 ```
 
 Now that our query is built, let's execute it to get the result:
 
-```
+```C++
 xrb_result* res = xrb_execute (session, q);
 ```
 
 And, just as with the query, we can now use generic accessors to pull out
 the data.
 
-```
+```C++
 xrb_blocks* blocks = xrb_res_blocks (session);
 // ... more accessor calls here to get the data
 xrb_release (session, blocks);
@@ -88,7 +88,7 @@ Again, this function works for *any* query returning blocks.
 
 Finally, we release any resources allocated by the query and result objects.
 
-```
+```C++
 xrb_release (session, q);
 xrb_release (session, res);
 ```
@@ -121,7 +121,7 @@ representation of the error.
 This helps produce a uniform api, since no function returns error codes,
 but rather results.
 
-```
+```C++
 xrb_result* res = xrb_execute (session, q);
 if (xrb_last_error (session))
 {
@@ -131,7 +131,7 @@ if (xrb_last_error (session))
 
 Or as a short-hand if you're only interested in the string:
 
-```
+```C++
 if (const char* err = xrb_last_error_string (session))
 {
     log (err);
@@ -146,7 +146,7 @@ For instance, `xrb_query_accounts_add` gets an opaque `xrb_query`, which is dyna
 
 The implementation for adding accounts to *any* query is thus as simple as:
 
-```
+```C++
 void xrb_query_accounts_add (xrb_session * session_a, struct xrb_query * query_a, const char* account_a)
 {
     query_accounts* q = opaque_cast<query, query_accounts> ((void*) query_a);
@@ -156,7 +156,7 @@ void xrb_query_accounts_add (xrb_session * session_a, struct xrb_query * query_a
 
 This is how you define a query using mixins:
 
-```
+```C++
 /** Implements the opaque xrb_accounts_pending_query */
 struct accounts_pending_query : public query_accounts, public query_blocks, public query_threshold
 {
@@ -171,7 +171,7 @@ struct accounts_pending_query : public query_accounts, public query_blocks, publ
 
 So when you call:
 
-```
+```C++
 xrb_result* res = xrb_execute (session, my_pending_query);
 ```
 
