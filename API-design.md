@@ -149,16 +149,16 @@ This is how you define a query using mixins:
 /** Implements the opaque xrb_accounts_pending_query */
 struct accounts_pending_query : public query_accounts, public query_blocks, public query_threshold
 {
-	virtual result* execute ()
-	{
-		//  implement logic, create result
-		
-		return nullptr;
-	}
+    virtual result* execute ()
+    {
+        //  ...implement logic, create result...
+	
+        return nullptr;
+    }
 };
 ```
 
-So when you call
+So when you call:
 
 ```
 xrb_result* res = xrb_execute (session, my_pending_query);
