@@ -23,7 +23,7 @@ The session is closed by calling `xrb_session_close (session)`. This releases al
 ## Evolvability
 An important consideration is making the api easy to evolve.
 
-Since a good C api only expose functions and opaque pointers (to avoid ABI issues), the only way to evolve is to add more functions, often resulting in dubious naming schemes and complex semantics.
+This proposal claims that a good C api only expose functions and opaque pointers (to avoid ABI/FFI issues). The only way to evolve is thus to add more functions, and this often results in dubious naming schemes and complex semantics.
 
 It's tempting to expose functions like this:
 
@@ -37,7 +37,7 @@ struct* xrb_pending_result
                              threshold);
 ```
 
-Exposing structs for direct access is opening a can of worms, since struct layout may change, and there are ABI issues due to compiler differences.
+Using structs in the API is opening a can of worms, since struct layouts may change, there are ABI issues due to compiler differences, and it's very easy to leak abstractions.
 
 This proposal tries to be as flexible as the JSON-based RPC api, while staying
 reasonably type safe.
