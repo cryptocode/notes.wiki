@@ -18,7 +18,7 @@ xrb_session* session = xrb_node_daemon (data_path);
 
 (To make this possible, rai::daemon has been refactored to be non-blocking.)
 
-The session is closed (to release resources) by calling `xrb_session_close (session)`
+The session is closed by calling `xrb_session_close (session)`. This releases all resources related to the session.
 
 ## Resource management
 Memory/resource management is made as simple as possible from the API user's point of view:
