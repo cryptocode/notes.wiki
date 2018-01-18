@@ -21,7 +21,7 @@ xrb_session* session = xrb_node_daemon (data_path);
 The session is closed by calling `xrb_session_close (session)`. This releases all resources related to the session.
 
 ## Resource management
-Memory/resource management is made as simple as possible from the API user's point of view:
+Memory/resource management is simple from the C side of the API:
 
 - Any function that returns a result may allocate resources, which is freed
 through a call to `xrb_release`. This is implemented polymorphically, and thus works for any resource.
@@ -29,26 +29,24 @@ through a call to `xrb_release`. This is implemented polymorphically, and thus w
 - The implementation keeps track of mappings of opaque pointers to RAII-managed
 objects.
 
-- As a safe guard, any unreleased resources will released when the session is closed.
+- As a safe guard, any unreleased resources will be released when the session is closed.
 
 ## Evolvability
-An important consideration is making the api easy to evolve. Since a good C api only
-expose functions and opaque pointers, the only way to evolve is to add more
-functions, often resulting in dubious naming schemes and complex semantics.
+An important consideration is making the api easy to evolve.
 
-(Exposing structs for direct access is a can of worms, since struct layout may
-change, ABI issues due to compiler differences, etc)
+Since a good C api only expose functions and opaque pointers (to avoid ABI issues), the only way to evolve is to add more functions, often resulting in dubious naming schemes and complex semantics.
+
+(Exposing structs for direct access is a can of worms, since struct layout may change, ABI issues due to compiler differences, etc)
 
 This proposal tries to be as flexible as the JSON-based RPC api, while staying
 reasonably type safe.
 
-The main idea is the concept of queries and generic accessors.
+The main idea is the concept of *queries* and *generic accessors*.
 
 Just as with the JSON interface, you first need to build a query. Then you
 execute the query, and then you read the result.
 
-This produces a fairly low-level API, on top of which language bindings
-can build "porcelain" APIs.
+This produces a fairly low-level API, on top of which language bindings can build "porcelain" APIs.
 
 Let's look at an example, namely getting pending account blocks.
 
@@ -59,12 +57,11 @@ xrb_query* q = xrb_query_accounts_pending (session);
 ```
 
 Next we use a generic function to add accounts to the query. It's important to
-note that this function works for *any* query accepting accounts. It's a
-programming error to attempt this call on non-supported queries.
+note that this function works for *any* query accepting accounts.
 
 ```
-xrb_query_accounts_add(session, q, "xrb_a12fed...");
-xrb_query_accounts_add(session, q, "xrb_bffec0...");
+xrb_query_accounts_add (session, q, "xrb_a12fed...");
+xrb_query_accounts_add (session, q, "xrb_bffec0...");
 ```
 
 Let's set the optional threshold value as well:
@@ -76,7 +73,7 @@ xrb_query_threshold_set (session, q, "1000000000000000000000000");
 Now that our query is built, let's execute it to get the result:
 
 ```
-xrb_result* res = xrb_execute(session, q);
+xrb_result* res = xrb_execute (session, q);
 ```
 
 And, just as with the query, we can now use generic accessors to pull out
@@ -93,8 +90,8 @@ Again, this function works for *any* query returning blocks.
 Finally, we release any resources allocated by the query and result objects.
 
 ```
-xrb_release(session, q);
-xrb_release(session, res);
+xrb_release (session, q);
+xrb_release (session, res);
 ```
 
 To implement this efficiently, the C++ side utilize mixin classes for generic
@@ -142,7 +139,7 @@ The implementation for adding accounts to *any* query is thus as simple as:
 ```
 void xrb_query_accounts_add (xrb_session * session_a, struct xrb_query * query_a, const char* account_a)
 {
-    query_accounts* q = opaque_cast<query, query_accounts> ((void*)query_a);
+    query_accounts* q = opaque_cast<query, query_accounts> ((void*) query_a);
     q->accounts.push_back (account_a);
 }
 ```
