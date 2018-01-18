@@ -35,7 +35,7 @@ struct* xrb_pending_result
                              threshold);
 ```
 
-Als Exposing structs for direct access is a can of worms, since struct layout may change, and ABI issues due to compiler differences.
+Exposing structs for direct access is opening a can of worms, since struct layout may change, and there are ABI issues due to compiler differences.
 
 This proposal tries to be as flexible as the JSON-based RPC api, while staying
 reasonably type safe.
