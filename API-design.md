@@ -1,11 +1,18 @@
 # Overview
 
+This document proposes a C API for RaiBlocks that covers everything the current RPC protocol does. The point of the C API is to provide a secure and portable way to embed a RaiBlocks node into a hosting application. 
+
 ## Sessions
 
-All API calls takes an `xrb_session` parameter (an opaque pointer), allowing the
-api implementation to keep track of resources. 
+The hosting application first establishes a session. All API calls takes an `xrb_session` parameter (an opaque pointer), allowing the api implementation to keep track of resources. Passing this explicitly allows clients to have multiple sessions going at the same time.
 
-Passing this explicitly allows clients to have multiple sessions going at the same time.
+A session can potentially be created in a number of ways, but typically through starting a node daemon:
+
+```
+    xrb_session* session  = xrb_node_daemon (data_path);
+```
+
+The session is closed (to release resources) by calling `xrb_session_close (session)`
 
 ## Resource management
 Memory/resource management is simple from the API user's point of view:
