@@ -190,3 +190,7 @@ Which explains why we can have a single `xrb_execute` API to cover all queries.
 * A `private.hpp` which is shared between API implementation files
 * One file per category of API functions, such as accounts.cpp, blocks.cpp, etc. This division corresponds to the categorization of the RPC queries. Better than a single 5000+ line file.
 
+## References
+http://wezfurlong.org/blog/2006/dec/coding-for-coders-api-and-abi-considerations-in-an-evolving-code-base/
+
+https://docs.python.org/3/library/ctypes.html
