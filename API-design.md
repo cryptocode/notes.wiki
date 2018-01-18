@@ -15,7 +15,7 @@ A session can potentially be created in a number of ways, but typically through 
 The session is closed (to release resources) by calling `xrb_session_close (session)`
 
 ## Resource management
-Memory/resource management is simple from the API user's point of view:
+Memory/resource management is made as simple as possible from the API user's point of view:
 
 - Any function that returns a result may allocate resources, which is freed
 through a call to xrb_release.
