@@ -20,17 +20,6 @@ xrb_session* session = xrb_node_daemon (data_path);
 
 The session is closed by calling `xrb_session_close (session)`. This releases all resources related to the session.
 
-## Resource management
-Memory/resource management is simple from the C side of the API:
-
-- Any function that returns a result may allocate resources, which is freed
-through a call to `xrb_release`. This is implemented polymorphically, and thus works for any resource.
-
-- The implementation keeps track of mappings of opaque pointers to RAII-managed
-objects.
-
-- As a safe guard, any unreleased resources will be released when the session is closed.
-
 ## Evolvability
 An important consideration is making the api easy to evolve.
 
@@ -105,6 +94,17 @@ accessors, and the command pattern for the execution.
 
 Adding query options to the API thus never breaks existing clients, as long as the queries are designed
 to be backwards compatible.
+
+## Resource management
+Memory/resource management is simple from the C side of the API:
+
+- Any function that returns a result may allocate resources, which is freed
+through a call to `xrb_release`. This is implemented polymorphically, and thus works for any resource.
+
+- The implementation keeps track of mappings of opaque pointers to RAII-managed
+objects.
+
+- As a safe guard, any unreleased resources will be released when the session is closed.
 
 ## Error handling
 
