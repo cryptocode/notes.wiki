@@ -9,7 +9,7 @@ The hosting application first establishes a session. All API calls takes an `xrb
 A session can potentially be created in a number of ways, but typically through starting a node daemon:
 
 ```
-xrb_session* session  = xrb_node_daemon (data_path);
+xrb_session* session = xrb_node_daemon (data_path);
 ```
 
 The session is closed (to release resources) by calling `xrb_session_close (session)`
@@ -109,18 +109,18 @@ This helps produce a uniform api, since no function returns error codes,
 but rather results.
 
 ```
-    xrb_result* res = xrb_execute(session, q);
-    if (xrb_last_error (session))
-    {
-        log (xrb_last_error_string (session))
-    }
+xrb_result* res = xrb_execute (session, q);
+if (xrb_last_error (session))
+{
+    log (xrb_last_error_string (session));
+}
 ```
 
 Or as a short-hand if you're only interested in the string:
 
 ```
-    if (const char* err = xrb_last_error_string (session))
-    {
-        log (err); // or whatever is used for logging
-    }
+if (const char* err = xrb_last_error_string (session))
+{
+    log (err);
+}
 ```
