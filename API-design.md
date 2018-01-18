@@ -28,7 +28,11 @@ Since a good C api only expose functions and opaque pointers (to avoid ABI issue
 ```
 // Simple to implement, but hard to map to FFI, and the API "fixed in plastic". 
 // What if we want to remove, change or add parameters?
-struct* xrb_pending_result = xrb_accounts_pending (session, (char**) account_list, block_count, threshold);
+struct* xrb_pending_result 
+     = xrb_accounts_pending (session, 
+                             (char**) account_list, 
+                             block_count, 
+                             threshold);
 ```
 
 Als Exposing structs for direct access is a can of worms, since struct layout may change, and ABI issues due to compiler differences.
