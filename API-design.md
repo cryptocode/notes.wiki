@@ -18,7 +18,7 @@ The session is closed (to release resources) by calling `xrb_session_close (sess
 Memory/resource management is made as simple as possible from the API user's point of view:
 
 - Any function that returns a result may allocate resources, which is freed
-through a call to xrb_release.
+through a call to `xrb_release`. This is implemented polymorphically, and thus works for any resource.
 
 - The implementation keeps track of mappings of opaque pointers to RAII-managed
 objects.
