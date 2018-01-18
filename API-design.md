@@ -16,6 +16,8 @@ A session can potentially be created in a number of ways, but typically through 
 xrb_session* session = xrb_node_daemon (data_path);
 ```
 
+(To make this possible, rai::daemon has been refactored to be non-blocking.)
+
 The session is closed (to release resources) by calling `xrb_session_close (session)`
 
 ## Resource management
