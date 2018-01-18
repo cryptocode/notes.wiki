@@ -23,13 +23,13 @@ The session is closed by calling `xrb_session_close (session)`. This releases al
 ## Evolvability
 An important consideration is making the api easy to evolve.
 
-This proposal claims that a good C api only expose functions and opaque pointers (to avoid ABI/FFI issues). The only way to evolve is thus to add more functions, and this often results in dubious naming schemes and complex semantics.
+This proposal claims that a good C api only expose functions and opaque pointers, to avoid ABI/FFI issues. The only way to evolve is thus to add more functions, and this often results in dubious naming schemes and complex semantics.
 
 It's tempting to expose functions like this:
 
 ```C++
-// Simple to implement, but hard to map to FFI, and the API "fixed in plastic". 
-// What if we want to remove, change or add parameters?
+// Simple to implement, but hard to map to FFI, and the API is "fixed in plastic"
+// What if we want to remove, change or add parameters in the future?
 struct* xrb_pending_result 
      = xrb_accounts_pending (session, 
                              (char**) account_list, 
