@@ -1,0 +1,104 @@
+# API design
+
+## Sessions
+
+All api calls ships with an xrb_session (an opaque pointer), allowing the
+api implementation to keep track of resources. Passing this explicitly allows
+clients to have multiple sessions going at the same time.
+
+## Resource management
+Memory/resource management is simple from the API user's point of view:
+
+- Any function that returns a result may allocate resources, which is freed
+through a call to xrb_release.
+
+- The implementation keeps track of mappings of opaque pointers to RAII-managed
+objects.
+
+- As a safe guard, any unreleased resources will released when the session is closed.
+
+## Evolvability
+An important consideration is making the api easy to evolve. Since a good C api only
+expose functions and opaque pointers, the only way to evolve is to add more
+functions, often resulting in dubious naming schemes and complex semantics.
+
+(Exposing structs for direct access is a can of worms, since struct layout may
+change, ABI issues due to compiler differences, etc)
+
+This proposal tries to be as flexible as the JSON-based RPC api, while staying
+reasonably type safe.
+
+The main idea is the concept of queries and generic accessors.
+
+Just as with the JSON interface, you first need to build a query. Then you
+execute the query, and then you read the result.
+
+This produces a fairly low-level API, on top of which language bindings
+can build "porcelain" APIs.
+
+Let's look at an example, namely getting pending account blocks.
+
+First we create a query. All queries return xrb_query*
+
+```
+    xrb_query* q = xrb_query_accounts_pending (session);
+```
+
+Next we use a generic function to add accounts to the query. It's important to
+note that this function works for *any* query accepting accounts. It's a
+programming error to attempt this call on non-supported queries.
+
+```
+    xrb_query_accounts_add(session, q, "xrb_a12fed...");
+    xrb_query_accounts_add(session, q, "xrb_bffec0...");
+    ...
+```
+
+Now that our query is built, let's execute it to get the result:
+
+```
+    xrb_result* res = xrb_execute(session, q);
+```
+
+And, just as with the query, we can now use generic accessors to pull out
+the data.
+
+    xrb_blocks* blocks = xrb_res_blocks (session);
+
+Again, this function works for *any* query returning blocks.
+
+Finally, we release any resources allocated by the query and result objects.
+
+    xrb_release(session, q)
+    xrb_release(session, res);
+
+To implement this efficiently, the C++ side utilize mixin classes for generic
+accessors, and the command pattern for the execution.
+
+## Error handling
+
+All API calls initially resets the per-session error flag, and all api calls
+may set it.
+
+Two functions are available for returning the last error, as well as a string
+representation of the error.
+
+This helps produce a uniform api, since no function returns error codes,
+but rather results.
+
+```
+    xrb_result* res = xrb_execute(session, q);
+    if (xrb_last_error (session))
+    {
+        log (xrb_last_error_string (session))
+    }
+```
+
+Or as a short-hand if you're only interested in the string:
+
+```
+    if (const char* err = xrb_last_error_string (session))
+    {
+        log (err); // or whatever is used for logging
+    }
+```
