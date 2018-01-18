@@ -2,7 +2,7 @@
 
 This document proposes a C API for RaiBlocks that covers everything the current RPC protocol does. The point of the C API is to provide a secure and portable way to embed a RaiBlocks node into a hosting application. 
 
-The end product are static and dynamic libraries, and a single C11 header file.
+The end product for users are static and dynamic libraries, and a single C11 header file.
 
 ## Sessions
 
@@ -124,5 +124,21 @@ Or as a short-hand if you're only interested in the string:
 if (const char* err = xrb_last_error_string (session))
 {
     log (err);
+}
+```
+
+# Implementation details
+
+The C implementation switches to RAII based C++ as soon as possible. The opaque pointers are converted to their polymorphic counterpart. 
+
+For instance, `xrb_query_accounts_add` gets an opaque `xrb_query`, which is dynamically casted to `query_accounts`, a mix-in class that holds a list of accounts. This mix-in can be used in any query that expects accounts.
+
+The implementation for adding accounts to queries is thus as simple as:
+
+```
+void xrb_query_accounts_add (xrb_session * session_a, struct xrb_query * query_a, const char* account_a)
+{
+    query_accounts* q = opaque_cast<query, query_accounts> ((void*)query_a);
+    q->accounts.push_back (account_a);
 }
 ```
