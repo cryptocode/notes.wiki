@@ -2,9 +2,10 @@
 
 ## Sessions
 
-All api calls ships with an xrb_session (an opaque pointer), allowing the
-api implementation to keep track of resources. Passing this explicitly allows
-clients to have multiple sessions going at the same time.
+All API calls takes an `xrb_session` parameter (an opaque pointer), allowing the
+api implementation to keep track of resources. 
+
+Passing this explicitly allows clients to have multiple sessions going at the same time.
 
 ## Resource management
 Memory/resource management is simple from the API user's point of view:
