@@ -140,9 +140,9 @@ if (const char* err = xrb_last_error_string (session))
 
 # Implementation details
 
-The C implementation switches to RAII based C++ as soon as possible. The opaque pointers are converted to their polymorphic counterpart. 
+The implementation switches to RAII based C++ internally. The opaque pointers are converted to their polymorphic counterpart. 
 
-For instance, `xrb_query_accounts_add` gets an opaque `xrb_query`, which is dynamically casted to `query_accounts`, a mix-in class that holds a list of accounts. This mix-in can be used in any query that expects accounts.
+For instance, `xrb_query_accounts_add` gets an opaque `xrb_query`, which is dynamically cast to `query_accounts`, a mix-in class that holds a list of accounts. This mix-in can be used in any query that expects accounts.
 
 The implementation for adding accounts to *any* query is thus as simple as:
 
