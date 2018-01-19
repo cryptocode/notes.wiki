@@ -8,7 +8,7 @@ The end product for users are static and dynamic libraries, and a single C11 hea
 
 ## Sessions
 
-The hosting application first establishes a session. All API calls takes an `xrb_session` argument (an opaque pointer), allowing the api implementation to keep track of resources. Passing this explicitly allows clients to have multiple sessions going at the same time.
+The hosting application first establishes a session. All API calls takes an `xrb_session` argument (an opaque pointer), allowing the api implementation to keep track of resources. Passing this explicitly enable clients to have multiple sessions going at the same time.
 
 A session can potentially be created in a number of ways, but typically through starting a node daemon:
 
