@@ -152,7 +152,7 @@ The implementation for adding accounts to *any* query is thus as simple as:
 ```C++
 void xrb_query_accounts_add (xrb_session * session_a, struct xrb_query * query_a, const char* account_a)
 {
-    query_accounts* q = opaque_cast<query, query_accounts> ((void*) query_a);
+    query_accounts* q = from_opaque<query_accounts> ((void*) query_a);
     q->accounts.push_back (account_a);
 }
 ```
