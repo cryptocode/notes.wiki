@@ -89,3 +89,9 @@ Create a raw json POST request to `https://www.example.com` with the following b
     }
 
 If you get an error, check the node log file. Make sure the client certificates are installed. 
+
+## Other clients
+
+Some clients may want a single PEM with the cert and key:
+
+    cat rpcuser1.cert.pem rpcuser1.key.pem > rpcuser1.pem
