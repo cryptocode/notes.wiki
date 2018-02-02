@@ -47,9 +47,30 @@ openssl will now ask you for a bunch of cert input. For the server cert, only **
     Common Name (eg, fully qualified host name) []:www.example.com
     Email Address []:
 
-# Testing client certificates with Postman
+# Client certificates (optional)
 
-## Configure Postman
+If a directory is specified in `client_certs_path`, only clients with trusted client certificates will be able to connect.
+
+By trusted, we mean a client who specifies a client certificate that's also installed in `client_certs_path`.
+
+Revoking access is a simple matter of removing the client certificate file on the server side.
+
+## Generate and install client certificates
+Repeat the following process for each client/user you want to grant access:
+
+    $ cd tls/clients
+    $ openssl req -newkey rsa:2048 -nodes -keyout rpcuser1.key.pem -x509 -days 365 -out rpcuser1.cert.pem
+
+The common name **must** be unique and should be something descriptive, like "rpc.user.1"
+
+For efficiency reasons, the client cert must be renamed to its subject hash (or use a softlink)
+    $ openssl x509 -in rpcuser1.cert.pem -noout -subject_hash
+      0fb8533c
+    $ ln -s rpcuser1.cert.pem 0fb8533c.0
+
+Distribute the client certificate and key files to RPC users.
+
+## Testing client certificates with Postman
 Use the *full* version of Postman, not the Chrome extension.
 
 In settings, select the Certificates tab. Add the cert.pem and key.pem files. 
