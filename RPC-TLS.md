@@ -2,7 +2,7 @@ In order to use TLS, Nano must be built with the following cmake cache flag set 
 
     RAIBLOCKS_SECURE_RPC
 
-OpenSSL must be installed on the system. When running cmake initally, you may need to set `-DOPENSSL_ROOT_DIR` as well, depending on your system.
+OpenSSL must be installed on the system. When running cmake initially, you may need to set `-DOPENSSL_ROOT_DIR` as well, depending on your system.
 
 The following RPC config enables TLS:
 
@@ -82,7 +82,7 @@ Add this hostname to your hosts-file if it's different from the machine's hostna
 
 ## Make a call
 
-Create a raw json POST request to `http://www.example.com` with the following body:
+Create a raw json POST request to `https://www.example.com` with the following body:
 
     {  
         "action": "block_count"  
