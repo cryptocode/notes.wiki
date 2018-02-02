@@ -86,3 +86,5 @@ Create a raw json POST request to `http://www.example.com` with the following bo
     {  
         "action": "block_count"  
     }
+
+If you get an error, check the node log file. Make sure the client certificates are installed. 
