@@ -64,6 +64,7 @@ Repeat the following process for each client/user you want to grant access:
 The common name **must** be unique and should be something descriptive, like "rpc.user.1"
 
 For efficiency reasons, the client cert must be renamed to its subject hash (or use a softlink)
+
     $ openssl x509 -in rpcuser1.cert.pem -noout -subject_hash
       0fb8533c
     $ ln -s rpcuser1.cert.pem 0fb8533c.0
