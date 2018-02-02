@@ -1,4 +1,4 @@
-In order to use TLS, Nano must be built with the following cmake cache flag set to `ON`:
+In order to use TLS, Nano must be built with the following cmake cache flag set to `ON` (use ccmake or CMake GUI):
 
     RAIBLOCKS_SECURE_RPC
 
@@ -51,7 +51,7 @@ openssl will now ask you for a bunch of cert input. For the server cert, only **
 
 If a directory is specified in `client_certs_path`, only clients with trusted client certificates will be able to connect.
 
-By trusted, we mean a client who specifies a client certificate that's also installed in `client_certs_path`.
+By trusted, we mean any client with a client certificate that's also installed in `client_certs_path`.
 
 Revoking access is a simple matter of removing the client certificate file on the server side.
 
