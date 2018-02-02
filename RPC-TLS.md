@@ -1,4 +1,4 @@
-In order to use TLS, Nano must be built with the following cmake cache flag set to `ON` (use ccmake or CMake GUI):
+In order to use HTTPS (TLS), Nano must be built with the following cmake cache flag set to `ON` (use ccmake or CMake GUI):
 
     RAIBLOCKS_SECURE_RPC
 
