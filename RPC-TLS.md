@@ -78,13 +78,13 @@ Use the *full* version of Postman, not the Chrome extension.
 
 In settings, select the Certificates tab. Add the cert.pem and key.pem files. 
 
-The host MUST be the same as the hostname used in Common Name when generating the server certificate. 
+The host **must** be the same as the hostname used in Common Name when generating the server certificate. 
 
-Add this hostname to your hosts-file if it's different from the machine's hostname.
+Add this hostname to your hosts file if it's different from the machine hostname.
 
 ## Make a call
 
-Create a raw json POST request to `https://www.example.com` with the following body:
+Create a raw json POST request to `https://www.example.com:7076` with the following body:
 
     {  
         "action": "block_count"  
@@ -94,7 +94,7 @@ If you get an error, check the node log file. Make sure the client certificates 
 
 ## Other clients
 
-Some clients may want a single PEM with the cert and key:
+Some clients may want a single PEM file:
 
     cat rpcuser1.cert.pem rpcuser1.key.pem > rpcuser1.pem
 
@@ -104,4 +104,4 @@ Outgoing RPC callbacks are not covered by this implementation. However, if there
 
 ## Possible extensions
 
-Mapping client certificate CN values to users can be used to implement a authorization system where some users have access to more functionality than others. The same mechanism should ideally support a login API for use cases where client certificates are not appropriate.
+Mapping client certificate CN values to users can be used to implement an authorization system where some users have access to more functionality than others. The same mechanism should ideally support a login API for use cases where client certificates are not appropriate.
