@@ -95,3 +95,11 @@ If you get an error, check the node log file. Make sure the client certificates 
 Some clients may want a single PEM with the cert and key:
 
     cat rpcuser1.cert.pem rpcuser1.key.pem > rpcuser1.pem
+
+## Cavaets
+
+Outgoing RPC callbacks are not covered by this implementation. However, if there's a need for supporting HTTPS callbacks, this can be added with relative ease.
+
+## Possible extensions
+
+Mapping client certificate CN values to users can be used to implement a authorization system where some users have access to more functionality than others. The same mechanism should ideally support a login API for use cases where client certificates are not appropriate.
