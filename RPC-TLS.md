@@ -9,7 +9,7 @@ The following RPC config enables TLS:
 ```
     "rpc": {
         "address": "::ffff:0.0.0.0",
-        "port": "9076",
+        "port": "7076",
         "enable_control": "true",
         "frontier_request_limit": "16384",
         "chain_request_limit": "16384",
@@ -27,7 +27,7 @@ The following RPC config enables TLS:
 ```
 
 # Testing with a self-signed server certificate
-The server_cert_path setting can be a single server certificate, or a chain file if using a intermediate CA.
+The `server_cert_path` setting can be a single server certificate, or a chain file if using an intermediate CA.
 
 In this test, we'll generate a simple self-signed certificate. 
 
@@ -35,9 +35,9 @@ There are many ways to do this, but let's use openssl req and generate a cert an
 
     openssl req -newkey rsa:2048 -keyout server.key.pem -x509 -days 3650 -out server.cert.pem
 
-The passphrase must be added to `server_key_passphrase`. Pass -nodes if you don't want a password.
+The passphrase must be added to `server_key_passphrase`. Pass `-nodes` if you don't want a password.
 
-openssl will now ask you for a bunch of cert input. For the server cert, only **Common Name** is important. Make sure you set it to the fully qualified domain name (which, for testing, you can add to your hosts file)
+openssl will now ask you for a bunch of cert input. For the server cert, only **Common Name** is important. Make sure you set it to the fully qualified domain name (which, for testing, you should add to your hosts file)
 
     Country Name (2 letter code) []:US
     State or Province Name (full name) []:
@@ -46,6 +46,8 @@ openssl will now ask you for a bunch of cert input. For the server cert, only **
     Organizational Unit Name (eg, section) []:MyNanoThing
     Common Name (eg, fully qualified host name) []:www.example.com
     Email Address []:
+
+When testing from a client, you now use `https://www.example.com:7076`
 
 # Client certificates (optional)
 
