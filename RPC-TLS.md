@@ -71,7 +71,7 @@ For efficiency reasons, the client cert must be renamed to its subject hash (or 
       0fb8533c
     $ ln -s rpcuser1.cert.pem 0fb8533c.0
 
-Distribute the client certificate and key files to RPC users.
+Distribute the client certificate and key file to the RPC user.
 
 ## Testing client certificates with Postman
 Use the *full* version of Postman, not the Chrome extension.
