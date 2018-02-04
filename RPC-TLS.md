@@ -14,7 +14,6 @@ The following RPC config enables TLS (the "secure" config node is optional):
         "frontier_request_limit": "16384",
         "chain_request_limit": "16384",
         "secure": {
-            "version": "1",
             "enable": "true",
             "verbose_logging": "true",
             "server_cert_path": "tls/server.cert.pem",
