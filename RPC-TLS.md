@@ -46,11 +46,11 @@ openssl will now ask you for a bunch of cert input. For the server cert, only **
     Common Name (eg, fully qualified host name) []:www.example.com
     Email Address []:
 
-When testing from a client, you now use `https://www.example.com:7076`
-
 We also need to generate a Diffie-Hellman params file:
 
      openssl dhparam -out dh1024.pem 1024
+
+When testing from a client, use `https://www.example.com:7076`
 
 # Client certificates (optional)
 
