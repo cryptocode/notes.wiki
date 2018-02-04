@@ -36,7 +36,7 @@ There are many ways to do this, but let's use openssl req and generate a cert an
 
 The passphrase must be added to `server_key_passphrase`. Pass `-nodes` if you don't want a password.
 
-openssl will now ask you for a bunch of cert input. For the server cert, only **Common Name** is important. Make sure you set it to the fully qualified domain name (which, for testing, you should add to your hosts file)
+openssl will now ask you for a bunch of cert inputs. For the server cert, only **Common Name** is important. Make sure you set it to the fully qualified domain name (which, for testing, you should add to your hosts file)
 
     Country Name (2 letter code) []:US
     State or Province Name (full name) []:
@@ -50,7 +50,7 @@ We also need to generate a Diffie-Hellman params file:
 
      openssl dhparam -out dh1024.pem 1024
 
-When testing from a client, use `https://www.example.com:7076`
+When testing, use `https://www.example.com:7076`
 
 # Client certificates (optional)
 
@@ -63,10 +63,9 @@ Revoking access is a simple matter of removing the client certificate file on th
 ## Generate and install client certificates
 Repeat the following process for each client/user you want to grant access:
 
-    $ cd tls/clients
     $ openssl req -newkey rsa:2048 -nodes -keyout rpcuser1.key.pem -x509 -days 365 -out rpcuser1.cert.pem
 
-The common name **must** be unique and should be something descriptive, like "rpc.user.1"
+The Common Name **must** be unique and should be something descriptive, like "rpc.user.1"
 
 For efficiency reasons, the client cert must be renamed to its subject hash (or use a softlink)
 
