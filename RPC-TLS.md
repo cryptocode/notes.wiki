@@ -48,6 +48,10 @@ openssl will now ask you for a bunch of cert input. For the server cert, only **
 
 When testing from a client, you now use `https://www.example.com:7076`
 
+We also need to generate a Diffie-Hellman params file:
+
+     openssl dhparam -out dh1024.pem 1024
+
 # Client certificates (optional)
 
 If a directory is specified in `client_certs_path`, only clients with trusted client certificates will be able to connect.
