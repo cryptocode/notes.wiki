@@ -1,24 +1,24 @@
 # Overview
 
-This document proposes a C API for RaiBlocks that will cover everything the current RPC protocol does. 
+This document proposes a C API for Nano that will cover everything the current RPC protocol does. 
 
-The point of the C API is to provide a secure, fast and portable way to embed a RaiBlocks node into a hosting application. The RPC interface can eventually be implemented in terms of this API, for clients who still want to use that.
+The point of the C API is to provide a secure, fast and portable way to embed a Nano node into a hosting application. The RPC interface can eventually be implemented in terms of this API, for clients who still want to use that.
 
 The end product for users are static and dynamic libraries, and a single C11 header file, hopefully with lots of language bindings later on.
 
 ## Sessions
 
-The hosting application first establishes a session. All API calls takes an `xrb_session` argument (an opaque pointer), allowing the api implementation to keep track of resources. Passing this explicitly enable clients to have multiple sessions going at the same time.
+The hosting application first establishes a session. All API calls takes an `nano_session` argument (an opaque pointer), allowing the api implementation to keep track of resources. Passing this explicitly enable clients to have multiple sessions going at the same time.
 
 A session can potentially be created in a number of ways, but typically through starting a node daemon:
 
 ```C++
-xrb_session* session = xrb_node_daemon (data_path);
+nano_session* session = nano_node_daemon (data_path);
 ```
 
 (To make this possible, rai::daemon has been refactored to be non-blocking.)
 
-The session is closed by calling `xrb_session_close (session)`. This releases all resources related to the session.
+The session is closed by calling `nano_session_close (session)`. This releases all resources related to the session.
 
 ## Evolvability
 An important consideration is making the api easy to evolve.
@@ -30,8 +30,8 @@ It's tempting to expose functions like this:
 ```C++
 // Simple to implement, but hard to map to FFI, and the API is "fixed in plastic"
 // What if we want to remove, change or add parameters in the future?
-struct* xrb_pending_result 
-     = xrb_accounts_pending (session, 
+struct* nano_pending_result 
+     = nano_accounts_pending (session, 
                              (char**) account_list, 
                              block_count, 
                              threshold);
@@ -52,39 +52,39 @@ This produces a fairly low-level API, on top of which language bindings can buil
 
 Let's look at an example, namely getting pending account blocks.
 
-First we create a query. All queries return xrb_query*
+First we create a query.
 
 ```C++
-xrb_query* q = xrb_query_accounts_pending (session);
+nano_value* q = nano_query_accounts_pending (session);
 ```
 
 Next we use a generic function to add accounts to the query. It's important to
 note that this function works for *any* query accepting accounts.
 
 ```
-xrb_query_accounts_add (session, q, "xrb_a12fed...");
-xrb_query_accounts_add (session, q, "xrb_bffec0...");
+nano_query_accounts_add (session, q, "xrb_a12fed...");
+nano_query_accounts_add (session, q, "xrb_bffec0...");
 ```
 
 Let's set the optional threshold value as well:
 
 ```C++
-xrb_query_threshold_set (session, q, "1000000000000000000000000");
+nano_query_threshold_set (session, q, "1000000000000000000000000");
 ```
 
 Now that our query is built, let's execute it to get the result:
 
 ```C++
-xrb_result* res = xrb_execute (session, q);
+nano_result* res = nano_execute (session, q);
 ```
 
 And, just as with the query, we can now use generic accessors to pull out
 the data.
 
 ```C++
-xrb_blocks* blocks = xrb_res_blocks (session);
+nano_blocks* blocks = nano_res_blocks (session);
 // ... more accessor calls here to get the data
-xrb_release (session, blocks);
+nano_release (session, blocks);
 ```
 
 Again, this function works for *any* query returning blocks.
@@ -92,8 +92,8 @@ Again, this function works for *any* query returning blocks.
 Finally, we release any resources allocated by the query and result objects.
 
 ```C++
-xrb_release (session, q);
-xrb_release (session, res);
+nano_release (session, q);
+nano_release (session, res);
 ```
 
 To implement this efficiently, the C++ side utilize mixin classes for generic
@@ -106,7 +106,7 @@ to be backwards compatible.
 Memory/resource management is simple from the C side of the API:
 
 - Any function that returns a result may allocate resources, which is freed
-through a call to `xrb_release`. This is implemented polymorphically, and thus works for any resource.
+through a call to `nano_release`. This is implemented polymorphically, and thus works for any resource.
 
 - The implementation keeps track of mappings of opaque pointers to RAII-managed
 objects.
@@ -125,17 +125,17 @@ This helps produce a uniform api, since no function returns error codes,
 but rather results.
 
 ```C++
-xrb_result* res = xrb_execute (session, q);
-if (xrb_last_error (session))
+nano_result* res = nano_execute (session, q);
+if (nano_last_error (session))
 {
-    log (xrb_last_error_string (session));
+    log (nano_last_error_string (session));
 }
 ```
 
 Or as a short-hand if you're only interested in the string:
 
 ```C++
-if (const char* err = xrb_last_error_string (session))
+if (const char* err = nano_last_error_string (session))
 {
     log (err);
 }
@@ -150,7 +150,7 @@ For instance, `xrb_query_accounts_add` gets an opaque `xrb_query`, which is dyna
 The implementation for adding accounts to *any* query is thus as simple as:
 
 ```C++
-void xrb_query_accounts_add (xrb_session * session_a, struct xrb_query * query_a, const char* account_a)
+void nano_query_accounts_add (nano_session * session_a, struct nano_value * query_a, const char* account_a)
 {
     query_accounts* q = from_opaque<query_accounts> (query_a);
     q->accounts.push_back (account_a);
@@ -176,7 +176,7 @@ struct accounts_pending_query
 So when you call:
 
 ```C++
-xrb_result* res = xrb_execute (session, my_pending_query);
+nano_value* res = nano_execute (session, my_pending_query);
 ```
 
 ...the implementation polymorphically calls `accounts_pending_query#execute`.
