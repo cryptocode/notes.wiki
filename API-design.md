@@ -146,7 +146,7 @@ if (const char* err = nano_last_error_string (session))
 
 The implementation switches to RAII based C++ internally. The opaque pointers are converted to their polymorphic counterpart. 
 
-For instance, `xrb_query_accounts_add` gets an opaque `xrb_query`, which is dynamically cast to `query_accounts`, a mix-in class that holds a list of accounts. This mix-in can be used in any query that expects accounts.
+For instance, `nano_query_accounts_add` gets an opaque `nano_query`, which is dynamically cast to `query_accounts`, a mix-in class that holds a list of accounts. This mix-in can be used in any query that expects accounts.
 
 The implementation for adding accounts to *any* query is thus as simple as:
 
@@ -161,7 +161,7 @@ void nano_query_accounts_add (nano_session * session_a, struct nano_value * quer
 This is how you define a query using mixins:
 
 ```C++
-/** Implements the opaque xrb_accounts_pending_query */
+/** Implements the opaque nano_accounts_pending_query */
 struct accounts_pending_query 
     : public query_accounts, public query_blocks, public query_threshold
 {
@@ -182,7 +182,7 @@ nano_value* res = nano_execute (session, my_pending_query);
 
 ...the implementation polymorphically calls `accounts_pending_query#execute`.
 
-Which explains why we can have a single `xrb_execute` API to cover all queries.
+Which explains why we can have a single `nano_execute` API to cover all queries.
 
 ## File layout
 
