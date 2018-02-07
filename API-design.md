@@ -60,7 +60,7 @@ nano_value* q = nano_query_accounts_pending (session);
 
 Next we use a generic function to add accounts to the query. It's important to
 note that this function works for *any* query accepting accounts. If not supported,
-the API will respond with an error code (field not supported)
+the API will respond with the `nano_invalid_field` error code.
 
 ```
 nano_query_accounts_add (session, q, "xrb_a12fed...");
