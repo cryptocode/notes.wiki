@@ -28,8 +28,6 @@ This proposal claims that a good C api only expose functions and opaque pointers
 It's tempting to expose functions like this:
 
 ```C++
-// Simple to implement, but hard to map to FFI, and the API is "fixed in plastic"
-// What if we want to remove, change or add parameters in the future?
 struct* nano_pending_result 
      = nano_accounts_pending (session, 
                              (char**) account_list, 
@@ -37,7 +35,10 @@ struct* nano_pending_result
                              threshold);
 ```
 
-Using structs in the API is opening a can of worms, since struct layouts may change, there are ABI issues due to compiler differences, and it's very easy to leak abstractions.
+This approach has the following problems:
+* The API is "fixed in plastic". What if we want to remove, change or add parameters in the future?
+* Using structs in the API is opening a can of worms, since struct layouts may change, there are ABI issues due to compiler differences, and it's very easy to leak abstractions.
+* Hard to map stuff like char** in many FFI libraries
 
 ### Flexibility through queries and accessors
 This proposal tries to be as flexible as the JSON-based RPC api, while staying
