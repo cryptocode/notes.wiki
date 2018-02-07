@@ -41,8 +41,7 @@ This approach has the following problems:
 * Hard to map stuff like char** in many FFI libraries
 
 ### Flexibility through queries and accessors
-This proposal tries to be as flexible as the JSON-based RPC api, while staying
-reasonably type safe.
+This proposal tries to be as flexible as the JSON-based RPC api, at the cost of some type safety. Most C api clients will be dynamically typed languages. For statically typed languages, it makes sense to generate or write type safe wrappers.
 
 The main idea is the concept of *queries* and *generic accessors*.
 
