@@ -63,14 +63,14 @@ note that this function works for *any* query accepting accounts. If not support
 the API will respond with the `nano_invalid_field` error code.
 
 ```
-nano_accounts_add (session, q, "xrb_a12fed...");
-nano_accounts_add (session, q, "xrb_bffec0...");
+nano_add_accounts (session, q, "xrb_a12fed...");
+nano_add_accounts (session, q, "xrb_bffec0...");
 ```
 
 Let's set the optional threshold value as well:
 
 ```C++
-nano_threshold_set (session, q, "1000000000000000000000000");
+nano_set_threshold (session, q, "1000000000000000000000000");
 ```
 
 Now that our query is built, let's execute it to get the result:
@@ -83,12 +83,12 @@ And, just as with the query, we can now use generic accessors to pull out
 the data.
 
 ```C++
-nano_blocks* blocks = nano_blocks (session);
+nano_blocks* blocks = nano_get_blocks (session);
 // ... more accessor calls here to get the data
 nano_release (session, blocks);
 ```
 
-Again, this function works for *any* query returning blocks.
+Again, this function works for *any* query returning blocks. As with the query, an attempt to call a non-supported accessor yields the `nano_invalid_field` error code.
 
 Finally, we release any resources allocated by the query and result objects.
 
