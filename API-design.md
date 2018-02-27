@@ -76,14 +76,14 @@ nano_query_threshold_set (session, q, "1000000000000000000000000");
 Now that our query is built, let's execute it to get the result:
 
 ```C++
-nano_result* res = nano_execute (session, q);
+nano_value* res = nano_execute (session, q);
 ```
 
 And, just as with the query, we can now use generic accessors to pull out
 the data.
 
 ```C++
-nano_blocks* blocks = nano_res_blocks (session);
+nano_blocks* blocks = nano_blocks (session);
 // ... more accessor calls here to get the data
 nano_release (session, blocks);
 ```
@@ -126,7 +126,7 @@ This helps produce a uniform api, since no function returns error codes,
 but rather results.
 
 ```C++
-nano_result* res = nano_execute (session, q);
+nano_value* res = nano_execute (session, q);
 if (nano_last_error (session))
 {
     log (nano_last_error_string (session));
@@ -146,7 +146,7 @@ if (const char* err = nano_last_error_string (session))
 
 The implementation switches to RAII based C++ internally. The opaque pointers are converted to their polymorphic counterpart. 
 
-For instance, `nano_query_accounts_add` gets an opaque `nano_query`, which is dynamically cast to `query_accounts`, a mix-in class that holds a list of accounts. This mix-in can be used in any query that expects accounts.
+For instance, `nano_accounts_add` gets an opaque `nano_query`, which is dynamically cast to `query_accounts`, a mix-in class that holds a list of accounts. This mix-in can be used in any query that expects accounts.
 
 The implementation for adding accounts to *any* query is thus as simple as:
 
