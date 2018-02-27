@@ -151,7 +151,7 @@ For instance, `nano_accounts_add` gets an opaque `nano_query`, which is dynamica
 The implementation for adding accounts to *any* query is thus as simple as:
 
 ```C++
-void nano_query_accounts_add (nano_session * session_a, struct nano_value * query_a, const char* account_a)
+void nano_add_accounts (nano_session * session_a, struct nano_value * query_a, const char* account_a)
 {
     query_accounts* q = from_opaque<query_accounts> (query_a);
     q->accounts.push_back (account_a);
