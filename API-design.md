@@ -38,10 +38,10 @@ struct* nano_pending_result
 This approach has the following problems:
 * The API is "fixed in plastic". What if we want to remove, change or add parameters in the future?
 * Using structs in the API is opening a can of worms, since struct layouts may change, there are ABI issues due to compiler differences, and it's very easy to leak abstractions.
-* Hard to map stuff like char** in many FFI libraries
+* Hard to map types like char** in many FFI libraries
 
 ### Flexibility through queries and accessors
-This proposal tries to be as flexible as the JSON-based RPC api, at the cost of some type safety. Most C api clients will be dynamically typed languages. For statically typed languages, it makes sense to generate or write type safe wrappers.
+This proposal tries to be as flexible as the JSON-based RPC api, at the cost of some type safety. Most C api clients will be dynamically typed languages. For statically typed languages, it makes sense to generate or write idiomatic type safe wrappers.
 
 The main idea is the concept of *queries* and *generic accessors*.
 
@@ -63,14 +63,14 @@ note that this function works for *any* query accepting accounts. If not support
 the API will respond with the `nano_invalid_field` error code.
 
 ```
-nano_query_accounts_add (session, q, "xrb_a12fed...");
-nano_query_accounts_add (session, q, "xrb_bffec0...");
+nano_accounts_add (session, q, "xrb_a12fed...");
+nano_accounts_add (session, q, "xrb_bffec0...");
 ```
 
 Let's set the optional threshold value as well:
 
 ```C++
-nano_query_threshold_set (session, q, "1000000000000000000000000");
+nano_threshold_set (session, q, "1000000000000000000000000");
 ```
 
 Now that our query is built, let's execute it to get the result:
