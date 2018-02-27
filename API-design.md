@@ -146,7 +146,7 @@ if (const char* err = nano_last_error_string (session))
 
 The implementation switches to RAII based C++ internally. The opaque pointers are converted to their polymorphic counterpart. 
 
-For instance, `nano_accounts_add` gets an opaque `nano_query`, which is dynamically cast to `query_accounts`, a mix-in class that holds a list of accounts. This mix-in can be used in any query that expects accounts.
+For instance, `nano_add_accounts` gets an opaque `nano_query`, which is dynamically cast to `query_accounts`, a mix-in class that holds a list of accounts. This mix-in can be used in any query that expects accounts.
 
 The implementation for adding accounts to *any* query is thus as simple as:
 
