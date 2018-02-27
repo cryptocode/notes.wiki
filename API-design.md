@@ -2,7 +2,7 @@
 
 This document proposes a C API for Nano that will cover everything the current RPC protocol does, with the intention of replacing the current RPC implementation in terms of this API.
 
-The point of the C API is to provide a secure, fast and portable way to embed a Nano node into a hosting application. The RPC interface can eventually be implemented in terms of this API, for clients who still want to use that.
+The point of the C API is to provide a secure, fast and portable way to embed a Nano node into a hosting application.
 
 The end product for users are static and dynamic libraries, and a single C11 header file, hopefully with lots of language bindings later on.
 
