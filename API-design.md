@@ -103,6 +103,16 @@ accessors, and the command pattern for the execution.
 Adding query options to the API thus never breaks existing clients, as long as the queries are designed
 to be backwards compatible.
 
+## Async
+The `execute_async` version returns a future/promise.
+
+```
+nano_future* future = nano_execute (session, q);
+...
+nano_value* val = nano_get (future);
+...
+```
+
 ## Resource management
 Memory/resource management is simple from the C side of the API:
 
