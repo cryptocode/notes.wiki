@@ -104,10 +104,10 @@ Adding query options to the API thus never breaks existing clients, as long as t
 to be backwards compatible.
 
 ## Async
-The `execute_async` version returns a future/promise.
+The `nano_execute_async` version will return a future/promise.
 
 ```
-nano_future* future = nano_execute (session, q);
+nano_future* future = nano_execute_async (session, q);
 ...
 nano_value* val = nano_get (future);
 ...
