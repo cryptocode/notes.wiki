@@ -1,0 +1,83 @@
+# Overview
+
+C++ is a multiparadigm language, and that unfortunately extends to error handling. The Nano codebase currenly deals with errors by handling exceptions (in limited places), boolean flags, integral error codes and std::error_code (along with an incompatible boost::error_code variety)
+
+The problem extends beyond inconsitency:
+
+* Composability is impeded
+* It's hard to communicate error messages
+
+`nano::error` is a utility class that is capabable of holding and translate between the aforementioned error types. In addition, it supports conditionally setting error messages, ignoring errors conditions and lambda chaining.
+
+## Assigning errors
+
+```
+err = nano::error_common::bad_seed;
+err = boost::system::errc::address_not_available;
+err = call_returns_bool_error ();
+```
+
+## Conversion
+
+```
+nano::error err;
+
+// Convert to error_code
+std::error_code ec = err;
+
+// Convert to bool
+bool is_error = err;
+
+// Bool conversion in conditional
+if (!err)
+{
+    // No error, so we keep going
+}
+```
+
+## Accepting error conditions
+
+In some cases, certain error values are acceptable or even expected.
+
+```
+err = open (path).accept (nano::error_common::not_found);
+```
+
+## Error messages
+
+`nano::error` automatically picks up error messages when available. This includes assignments of std::error_code, boost::system::error_code and std::exception and derived types.
+
+The message is available through a call to `get_message ()`
+
+### Set conditional error messages
+
+While `std::error_code` always has an error message associated with it, they are sometimes too general.
+
+You can set arbitrary error messages using `on_error`. The following will set the "Invalid RPC address" error message, but only if there's an error.
+
+```
+err = json.get_required<boost::asio::ip::address_v6> ("address", address)
+      .on_error ("Invalid RPC address");
+```
+
+Sometimes the error message depends on the actual error (along with a generic default message)
+
+```
+err = json.get_required<boost::asio::ip::address_v6> ("address", address)
+      .on_error (nano::error_rpc::invalid_format, "Unsupported RPC address format")
+      .on_error (nano::error_rpc::reserved_range, "Reserved address range")
+      .on_error ("Invalid RPC address");
+```
+
+Setting messages can be combined with `accept` (which must come first since it may reset the error):
+
+```
+err = json.get_required<boost::asio::ip::address_v6> ("address", address)
+      .accept (nano::error_config::missing_value)
+      .on_error ("Invalid RPC address");
+```
+
+
+# References
+
+The boost and std error_code unification trick is courtesy of https://breese.github.io/2016/06/18/unifying-error-codes.html
