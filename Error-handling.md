@@ -77,6 +77,69 @@ err = json.get_required<boost::asio::ip::address_v6> ("address", address)
       .on_error ("Invalid RPC address");
 ```
 
+## Error aware classes
+
+The following optional design pattern makes error checking code a lot less verbose:
+
+```
+class jsonconfig : public nano::error_aware
+{
+public:
+	/** Required by nano::error_aware */
+	nano::error & get_error () override
+	{
+		return error;
+	}
+	
+	nano::error& get_required (...)
+	{
+		// Every public member must be a no-op if there's an error
+		if (!error)
+		{
+			...implementation
+		}
+		return error;
+	}
+
+	...
+
+private:
+	nano::error error;
+}
+```
+
+Call-site now looks like this, i.e no error handling boilerplate.
+```
+json.get_optional<uint16_t> ("port", port, uint16_t(7076));
+json.get_required<boost::asio::ip::address_v6> ("address", address);
+json.get_optional<bool> ("enable_control", enable_control, false);
+json.get_optional<uint64_t> ("frontier_request_limit", frontier_request_limit, false);
+json.get_optional<uint64_t> ("chain_request_limit", chain_request_limit, false);
+json.get_optional<uint8_t> ("max_json_depth", max_json_depth, max_json_depth);
+
+return json.get_error ();
+```
+
+Contrast this to something like:
+
+```
+if (!error)
+{
+	error = json.get_optional<uint16_t> ("port", port, uint16_t(7076));
+}
+if (!error)
+{
+	error = json.get_required<boost::asio::ip::address_v6> ("address", address);
+}
+if (!error)
+{
+	error = json.get_optional<bool> ("enable_control", enable_control, false);	
+}
+
+...etc
+
+```
+
 
 # References
 
