@@ -53,7 +53,7 @@ The message is available through a call to `get_message ()`
 
 While `std::error_code` always has an error message associated with it, they are sometimes too general.
 
-You can set arbitrary error messages using `on_error`. The following will set the "Invalid RPC address" error message, but only if there's an error.
+You can set arbitrary error messages using `set_message` and, for chaining situations, `on_error`. The following will set the "Invalid RPC address" error message, but only if there's an error.
 
 ```
 err = json.get_required<boost::asio::ip::address_v6> ("address", address)
@@ -133,14 +133,19 @@ if (!error)
 }
 if (!error)
 {
-	error = json.get_optional<bool> ("enable_control", enable_control, false);	
+	error = json.get_optional<bool> ("enable_control", enable_control, false);
+ 
+	if (!error)
+        {
+            ...
+        }
 }
 
 ...etc
 
 ```
 
-This approach is not always appropriate - in fact, functions returning std::error_code or nano::error should be the default. However, it can be suitable for builder-type classes as shown above.
+This approach is not always appropriate - in fact, functions returning std::error_code or nano::error should probably be the default. However, it can be suitable for builder-type classes as shown above.
 
 # References
 
