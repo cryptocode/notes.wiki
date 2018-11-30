@@ -110,14 +110,14 @@ private:
 
 Call-site now looks like this, i.e no error handling boilerplate.
 ```
-json.get_optional<uint16_t> ("port", port, uint16_t(7076));
-json.get_required<boost::asio::ip::address_v6> ("address", address);
-json.get_optional<bool> ("enable_control", enable_control, false);
-json.get_optional<uint64_t> ("frontier_request_limit", frontier_request_limit, false);
-json.get_optional<uint64_t> ("chain_request_limit", chain_request_limit, false);
-json.get_optional<uint8_t> ("max_json_depth", max_json_depth, max_json_depth);
-
-return json.get_error ();
+return json
+    .get_optional<uint16_t> ("port", port, uint16_t(7076))
+    .get_required<boost::asio::ip::address_v6> ("address", address);
+    .get_optional<bool> ("enable_control", enable_control, false);
+    .get_optional<uint64_t> ("frontier_request_limit", frontier_request_limit, false);
+    .get_optional<uint64_t> ("chain_request_limit", chain_request_limit, false);
+    .get_optional<uint8_t> ("max_json_depth", max_json_depth, max_json_depth);
+    .json.get_error ();
 ```
 
 Contrast this to something like:
@@ -140,6 +140,7 @@ if (!error)
 
 ```
 
+This approach is not always appropriate - in fact, return nano::error should be the default. However, it may be suitable for builder-type classes as shown above.
 
 # References
 
