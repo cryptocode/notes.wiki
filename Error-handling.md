@@ -11,7 +11,9 @@ The problem extends beyond inconsistency:
 
 ## Assigning errors
 
+A few examples of assigning std::error_code, boost::system::error_code, bool and exception types.
 ```
+nano::error err;
 err = nano::error_common::bad_seed;
 err = boost::system::errc::address_not_available;
 err = call_returns_bool_error ();
