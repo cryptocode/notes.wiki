@@ -1,13 +1,13 @@
 # Overview
 
-C++ is a multiparadigm language, and that unfortunately extends to error handling. The Nano codebase currenly deals with errors by handling exceptions (in limited places), boolean flags, integral error codes and std::error_code (along with an incompatible boost::error_code variety)
+C++ is a multiparadigm language, and that unfortunately extends to error handling. The Nano codebase currently deals with errors by handling exceptions (in a few places where std or boost throws), boolean flags, integral error codes and std::error_code, along with an incompatible boost::error_code variety.
 
-The problem extends beyond inconsitency:
+The problem extends beyond inconsistency:
 
 * Composability is impeded
 * It's hard to communicate error messages
 
-`nano::error` is a utility class that is capabable of holding and translate between the aforementioned error types. In addition, it supports conditionally setting error messages, ignoring errors conditions and lambda chaining.
+`nano::error` is a utility class that is capable of holding and translating between the aforementioned error types. In addition, it supports conditionally setting error messages, ignoring errors conditions and lambda chaining.
 
 ## Assigning errors
 
@@ -82,7 +82,7 @@ err = json.get_required<boost::asio::ip::address_v6> ("address", address)
 The following optional design pattern makes error checking code a lot less verbose:
 
 ```
-class jsonconfig : public nano::error_aware
+class jsonconfig : public nano::error_aware<nano::error&>
 {
 public:
 	/** Required by nano::error_aware */
@@ -140,7 +140,7 @@ if (!error)
 
 ```
 
-This approach is not always appropriate - in fact, return nano::error should be the default. However, it may be suitable for builder-type classes as shown above.
+This approach is not always appropriate - in fact, functions returning std::error_code or nano::error should be the default. However, it can be suitable for builder-type classes as shown above.
 
 # References
 
