@@ -15,6 +15,9 @@ The problem extends beyond inconsistency:
 err = nano::error_common::bad_seed;
 err = boost::system::errc::address_not_available;
 err = call_returns_bool_error ();
+
+catch (std::runtime_error const & ex)
+{ err = ex; }
 ```
 
 ## Conversion
