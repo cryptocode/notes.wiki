@@ -152,6 +152,10 @@ if (!error)
 
 This approach is not always appropriate - in fact, functions returning std::error_code or nano::error should probably be the default. However, it can be suitable for builder-type classes as shown above.
 
+# Lambda chaining
+
+If a function returns nano::error, you can use the `.then(<lambda>)` function to conditionally execute a lambda
+
 # References
 
 The boost and std error_code unification trick is courtesy of https://breese.github.io/2016/06/18/unifying-error-codes.html
