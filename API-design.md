@@ -1,3 +1,5 @@
+NOTE: replaced by IPC proposal
+
 # Overview
 
 This document proposes a C API for Nano that will cover everything the current RPC protocol does, with the intention of replacing the current RPC implementation in terms of this API (and possibly a REST interface)
