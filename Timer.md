@@ -42,7 +42,8 @@ process_receive_many: 60486 microseconds
 ### Start timer on construction
 
 ```
-nano::timer<std::chrono::milliseconds> timer (nano::timer_state::started, "process_receive_many");
+nano::timer<std::chrono::milliseconds> timer (nano::timer_state::started, 
+                                              "process_receive_many");
 ...
 timer.stop (std::cout);
 ```
@@ -52,7 +53,7 @@ timer.stop (std::cout);
 Calling `stop ()` or `pause ()` without an argument returns the duration. This can be used for custom formatting, as well as to perform logic based on duration.
 
 ```
-BOOST_LOG (log) << boost::str (boost::format ("Verified blocks in %2% %3%") 
+BOOST_LOG (log) << boost::str (boost::format ("Verified blocks in %1% %2%") 
                    % timer.stop ().count () % timer_l.unit ());
 ```
 
