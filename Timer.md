@@ -10,8 +10,7 @@ Use cases include:
 
 Child timers with accumulation and averaging is supported. The timer units can be any `std::chrono` unit, and there's a `unit()` function that provides a text representation.
 
-## Timer
-
+## Timers
 
 ### Autotimer
 
@@ -46,6 +45,13 @@ nano::timer<std::chrono::milliseconds> timer (nano::timer_state::started,
                                               "process_receive_many");
 ...
 timer.stop (std::cout);
+```
+
+### Restarting
+
+A timer can be restarted. The tick count is set to zero.
+```
+timer.restart ();
 ```
 
 ### Getting the duration
@@ -112,4 +118,15 @@ You can set a minimum duration to reduce noise. For instance `timer_erase.set_mi
 process_receive_many.erase: 20 microseconds
 process_receive_many.erase: 25 microseconds
 process_receive_many: 4513 microseconds
+```
+
+#### Deadlines
+
+Call `before_deadline` and `after_deadline` to see if the timer is currently above or below the given duration.
+
+```
+while (!state_blocks.empty () && timer_l.before_deadline (std::chrono::seconds (2)))
+{
+    verify_state_blocks (lock_a, 2048);
+}
 ```
