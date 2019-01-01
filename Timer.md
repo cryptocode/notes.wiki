@@ -14,7 +14,7 @@ Child timers with accumulation and averaging is supported. The timer units can b
 
 ### Autotimer
 
-This is a one-liner when you need to measure the duration of a function (or any other scope):
+This is a one-liner when you need to measure the duration of any scope (such as function):
 
 ```
 nano::autotimer<std::chrono::microseconds> timer ("block processing");
