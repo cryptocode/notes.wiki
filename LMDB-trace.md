@@ -1,5 +1,8 @@
 The `lmdb-trace` branch injects tracing code into a custom `mdb.c` source file, enabling I/O stats to be collected while running the node, including call stacks to help identify call sites of heavy I/O operations.
 
+## Build
+Check out the branch, run cmake and build. _Depending on OS, you might want to adjust the start/count positions of backtraces (there are 3 instances of boost::stacktrace::stacktrace in the code) - currently only tested on macOS_
+
 ## Environment variables
 
 The following variables controls the tracer:
