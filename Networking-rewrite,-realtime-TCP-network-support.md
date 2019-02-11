@@ -1,8 +1,8 @@
 ## Overview
 
-The Nano realtime network currently runs over UDP. This has several issues, including packet loss, weak support of UDP in some OS kernels and devices (such as small buffer sizes) and the fact that some services are prone to closing UDP ports based on general security concerns with UDP (e.g. amplification attacks)
+The Nano realtime network currently runs over UDP. While this enables low communication overhead, there are some downsides. This includes packet loss, weak support for UDP in some OS kernels and devices (such as small buffer sizes) and the fact that some services are prone to closing UDP ports based on general security concerns (e.g. udp amplification attacks)
 
-UDP support is likely to vastly improve with the adoption of QUIC through the HTTP/3 deployment (QUIC is UDP based), but  wide deployment is years away.
+UDP support is likely to vastly improve with the adoption of QUIC through the HTTP/3 deployment (QUIC is UDP based), but wide deployment is years away.
 
 As a result, TCP support for the realtime network is currently under development. This page tracks status, issues and areas of concern.
 
@@ -10,19 +10,19 @@ As a result, TCP support for the realtime network is currently under development
 
 * Consolidate networking code as this is spread across the code base.
 * Endpoint abstraction; these are currently udp and tcp specific.
-* Client/server abstractions.
+* Client/server types.
 * TCP framing.
-* Protocol agnostic connection management.
 * TCP discovery and initiation.
+* Protocol agnostic connection management.
 * Update existing tests and write new ones for new functionality.
 
 ### Consolidate networking code
 
-The `socket` class was previously in the bootstrap code. This is lifted into a file for generic networking code (see client/server abstractions)
+* The `socket` class was previously in the bootstrap code. This is lifted into a file for generic networking code (see client/server abstractions)
 
-TODO: The `network` class is currently sited in node.cpp and should be moved out.
+* The `network` class is currently sited in node.cpp and should be moved out.
 
-TODO: bootstrap_listener is in bootstrap (d'oh). Accepting TCP connections should be handled by a tcp_server type which delegates to realtime or bootstrap handlers based on message type.
+* Accepting TCP connections should be handled by a tcp_server type which delegates to realtime or bootstrap handlers based on message type. bootstrap_listener currently owns this responsibility.
 
 ### Endpoint abstraction
 
@@ -36,17 +36,17 @@ Endpoints must behave correctly with respect to containers; hashing and relation
 
 In an ordered container of mixed protocol entries, tcp will sort before udp for the same endpoint address/port.
 
-### Client/server abstractions
+### Client/server types
 
 **Status:** Client api mostly done.
 
-The ASIO UDP and TCP sockets are incompatible. For TCP, you follow the async_connect -> async_read/write model. UDP is connectionless and the API is a simple async_receive_from/async_send_to model. 
+The ASIO UDP and TCP sockets have incompatible APIs. For TCP, you follow the async_connect -> async_read/write model. UDP is connectionless and the API is a simple async_receive_from/async_send_to model. 
 
-For reading, the remote endpoint is populated through the API. This is important as the buffer class needs to know the sender for `allowed_endpoint` filtering.
+In async_receive_from, the remote endpoint is populated through the API. This is important as the buffer class needs to know the sender for `allowed_sender` filtering.
 
 These differences poses a challenge since you want to able to connect and send to/receive from any type of endpoint.
 
-The proposed solution is to introduce a `client` interface with sub types for tcp and udp (and in the future, possibly quic)
+The proposed solution is to introduce a `nano::net::client` interface with sub types for tcp and udp (and in the future, possibly quic)
 
 The basic API is `async_connect`, `async_read` and `async_write`, along with some convenience functions and overrides.
 
@@ -56,24 +56,26 @@ The basic API is `async_connect`, `async_read` and `async_write`, along with som
 
 * async_write forwards to the corresponding function for TCP and to async_send_to for UDP.
 
+Along with convenience functions for obtaining local/remote endpoints, etc, this provides a uniform TCP/UDP client interface.
+
 ### TCP framing
 
 Challenges/factoids/trivia:
-* The nano header does not have room for size; if it had, no framing would be needed. Could use some bits for 2^n sizes at the cost of reducing available flags.
-* Some UDP messages also have "interesting" design features, such as depending on EOF instead of a count field for the number of hash values.
+* The nano header does not have room for size; if it had, no framing would be needed. We can potentially use some header-extension bits to signify 2^n payload sizes at the cost of reducing available flags.
+* Some UDP messages have "interesting" design features, such as VBH depending on EOF instead of a count field for the number of hash values. This calls for a precise payload size preamble.
 
 If framing is needed, a simple envelope of type and length will probably do.
 
 ### TCP discovery and initiation
 
-Since UDP and TCP will co-exist (at least as TCP support is being introduced), the topic of when and to which peer TCP connections are made must be addressed.
+Since UDP and TCP support will co-exist (at least as TCP support is being introduced), the topic of when and to which peers TCP connections are made must be addressed.
 
 #### Connection upgrade
-If we keep the current preconfigured peer design, we must start with UDP. As incoming messages and inbound bootstrap connections occur, we build knowledge (through the using-version field) of which peers support TCP.
+If we keep the current preconfigured peer design, we must start with UDP. As incoming messages and inbound bootstrap connections occur, we build knowledge of which peers support TCP (through the using-version field) 
 
 #### Connection downgrade
 If TCP connections to a peer fail (such as being blocked by the firewall), we must downgrade to UDP.
 
 ## Open questions
 
-* Are some services closing the TCP port to avoid inbound bootstrap requests? If so, they can instead use `--disable_bootstrap_listener` to turn of bootstrap requests. We would have to rework the code to still accept TCP connections, but ignore bootstrap messages. We might want to consider making this a config flag instead of a CLI option.
+* Are some services closing the TCP port to avoid inbound bootstrap requests? If so, they can instead use `--disable_bootstrap_listener` to deny bootstrap requests. We would have to rework the code to still accept TCP connections, but ignore bootstrap messages. We might want to consider making this a config flag instead of a CLI option.
