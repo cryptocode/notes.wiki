@@ -67,9 +67,12 @@ Challenges/factoids/trivia:
 * Some UDP messages have "interesting" design features, such as VBH depending on EOF instead of a count field for the number of hash values. This calls for a precise payload size preamble.
 * Another option is to use the max version field. If version-using >= 0x11, reinterpret max-version + 1 extension bit as a 9-bit size field.
 
-If framing is needed, a simple envelope of type and length will do. 
+If framing is needed, several options exists. Basically the udp messages needs to be wrapped inside an envelope. Alternatives include:
 
-An alternative is using repeated headers. Here we'd have the common header, but with a special "envelope" message type. If the message type is "envelope", the first 9 extension bits are the payload length. The message payload is the actual message with the original header intact. This would keep the protocol uniform and simplify stuff like dissectors which wants to group traffic by common preamble patterns.
+* A simple magic+length envelope.
+* Repeated headers. Here we'd have the common header as the envelope, but with a special "envelope" message type. If the message type is 0xff ("envelope"), then the max-version means number of messages-1 and the extension bits are the payload length. The message payload is the actual message with the original header intact. This would keep the protocol uniform and simplify stuff like dissectors which wants to group traffic by common preamble patterns.
+
+Potential feature: the repeated header-option would allow for 65 kb worth of realtime messages per envelope, allowing us to pack up to 256 messages (as indicated by the retrofitted max-version field)
 
 ### TCP discovery and initiation
 
