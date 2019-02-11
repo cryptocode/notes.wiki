@@ -52,7 +52,7 @@ The proposed solution is to introduce a `nano::net::client` interface with sub t
 
 The basic API is `async_connect`, `async_read` and `async_write`, along with some convenience functions and overrides.
 
-* async_connect exists even for UDP. This sets the target endpoint for sending and its callback is invoked synchronously. For TCP, this forwards to asio's async_connect and is thus asynchronous.
+* async_connect exists even for UDP. This sets the target endpoint for sending and immediately invokes the callback. For TCP, this forwards to asio's async_connect.
 
 * async_read reads from the socket. In addition to error code and bytes read, the callback receives the remote endpoint. This is important for UDP since the remote endpoint isn't known a priori.
 
