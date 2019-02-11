@@ -63,10 +63,13 @@ Along with convenience functions for obtaining local/remote endpoints, etc, this
 ### TCP framing
 
 Challenges/factoids/trivia:
-* The nano header does not have room for size; if it had, no framing would be needed. We can potentially use some header-extension bits to signify 2^n payload sizes at the cost of reducing available flags. However...
+* The header does not have room for size; if it had, no framing would be needed. We can potentially use some header-extension bits to indicate payload sizes at the cost of reducing available flags. For instance, with a 3-bit exponent, we could do 2^n*4 for sizes 4,8,16..512. However...
 * Some UDP messages have "interesting" design features, such as VBH depending on EOF instead of a count field for the number of hash values. This calls for a precise payload size preamble.
+* Another option is to use the max version field. If version-using >= 0x11, reinterpret max-version + 1 extension bit as a 9-bit size field.
 
-If framing is needed, a simple envelope of type and length will probably do.
+If framing is needed, a simple envelope of type and length will do. 
+
+An alternative is using repeated headers. Here we'd have the common header, but with a special "envelope" message type. If the message type is "envelope", the first 9 extension bits are the payload length. The message payload is the actual message with the original header intact. This would keep the protocol uniform and simplify stuff like dissectors which wants to group traffic by common preamble patterns.
 
 ### TCP discovery and initiation
 
