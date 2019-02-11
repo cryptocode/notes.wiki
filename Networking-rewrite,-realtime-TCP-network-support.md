@@ -16,6 +16,8 @@ As a result, TCP support for the realtime network is currently under development
 * Protocol agnostic connection management.
 * Update existing tests and write new ones for new functionality.
 
+During designing and implementation, consider the possibility of new transports in the future such as quic and sctp.
+
 ### Consolidate networking code
 
 * The `socket` class was previously in the bootstrap code. This is lifted into a file for generic networking code (see client/server abstractions)
