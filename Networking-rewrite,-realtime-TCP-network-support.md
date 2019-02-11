@@ -48,7 +48,7 @@ In async_receive_from, the remote endpoint is populated through the API. This is
 
 These differences poses a challenge since you want to able to connect and send to/receive from any type of endpoint.
 
-The proposed solution is to introduce a `nano::net::client` interface with sub types for tcp and udp (and in the future, possibly quic)
+The proposed solution is to introduce a `nano::net::client` interface with sub types for tcp and udp (and in the future, possibly other protocols)
 
 The basic API is `async_connect`, `async_read` and `async_write`, along with some convenience functions and overrides.
 
@@ -56,14 +56,14 @@ The basic API is `async_connect`, `async_read` and `async_write`, along with som
 
 * async_read reads from the socket. In addition to error code and bytes read, the callback receives the remote endpoint. This is important for UDP since the remote endpoint isn't known a priori.
 
-* async_write forwards to the corresponding function for TCP and to async_send_to for UDP.
+* async_write forwards to the corresponding function for TCP, and to async_send_to for UDP.
 
 Along with convenience functions for obtaining local/remote endpoints, etc, this provides a uniform TCP/UDP client interface.
 
 ### TCP framing
 
 Challenges/factoids/trivia:
-* The nano header does not have room for size; if it had, no framing would be needed. We can potentially use some header-extension bits to signify 2^n payload sizes at the cost of reducing available flags.
+* The nano header does not have room for size; if it had, no framing would be needed. We can potentially use some header-extension bits to signify 2^n payload sizes at the cost of reducing available flags. However...
 * Some UDP messages have "interesting" design features, such as VBH depending on EOF instead of a count field for the number of hash values. This calls for a precise payload size preamble.
 
 If framing is needed, a simple envelope of type and length will probably do.
@@ -73,10 +73,10 @@ If framing is needed, a simple envelope of type and length will probably do.
 Since UDP and TCP support will co-exist (at least as TCP support is being introduced), the topic of when and to which peers TCP connections are made must be addressed.
 
 #### Connection upgrade
-If we keep the current preconfigured peer design, we must start with UDP. As incoming messages and inbound bootstrap connections occur, we build knowledge of which peers support TCP (through the using-version field) 
+If we keep the current preconfigured-peers discovery model, we must start with UDP. As incoming messages and inbound bootstrap connections occur, we build knowledge of which peers support TCP (through the using-version field)
 
 #### Connection downgrade
-If TCP connections to a peer fail (such as being blocked by the firewall), we must downgrade to UDP.
+If TCP connections to a peer fail (such as being blocked by the firewall), we must downgrade to UDP. However, this should probably not be done if a TCP connection has recently succeeded.
 
 ## Open questions
 
