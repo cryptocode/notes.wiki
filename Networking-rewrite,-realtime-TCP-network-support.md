@@ -28,7 +28,7 @@ During designing and implementation, consider the possibility of new transports 
 
 ### Endpoint abstraction
 
-**Status:** Mostly done
+**Status:** Mostly done (lacks a few tests; the node compiles and runs)
 
 Currently `nano::endpoint` and `nano::tcp_endpoint` are used across the code base. These are just aliases to asio's udp and tcp endpoint types.
 
