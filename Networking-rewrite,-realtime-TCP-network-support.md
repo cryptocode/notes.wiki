@@ -2,7 +2,7 @@
 
 The Nano realtime network currently runs over UDP. While this enables low communication overhead, there are some downsides. This includes packet loss, weak support for UDP in some OS kernels and devices (such as small buffer sizes) and the fact that some services block UDP traffic.
 
-UDP support is likely to vastly improve with the adoption of QUIC through the HTTP/3 deployment (QUIC is UDP based), but wide deployment is years away.
+UDP support in kernels and network devices is likely to vastly improve with the adoption of QUIC through the HTTP/3 deployment (as QUIC is UDP based), but wide deployment is years away.
 
 As a result, TCP support for the realtime network is currently under development. This page tracks status, issues and areas of concern.
 
