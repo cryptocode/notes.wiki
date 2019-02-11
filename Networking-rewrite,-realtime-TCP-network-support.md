@@ -40,7 +40,7 @@ In an ordered container of mixed protocol entries, tcp will sort before udp for 
 
 **Status:** Client api mostly done.
 
-The ASIO UDP and TCP sockets have incompatible APIs. For TCP, you follow the async_connect -> async_read/write model. UDP is connectionless and the API is a simple async_receive_from/async_send_to model. 
+The ASIO UDP and TCP sockets have incompatible APIs. For TCP, you follow the async_connect/async_read/write model. UDP is connectionless and the API is a simple async_receive_from/async_send_to model. 
 
 In async_receive_from, the remote endpoint is populated through the API. This is important as the buffer class needs to know the sender for `allowed_sender` filtering.
 
