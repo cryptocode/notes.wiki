@@ -46,7 +46,7 @@ The ASIO UDP and TCP sockets have incompatible APIs. For TCP, you follow the asy
 
 In async_receive_from, the remote endpoint is populated through the API. This is important as the buffer class needs to know the sender for `allowed_sender` filtering.
 
-These differences poses a challenge since you want to able to connect and send to/receive from any type of endpoint.
+These differences poses a challenge since you want to able to connect and send to/receive from any socket type of endpoint using the same API.
 
 The proposed solution is to introduce a `nano::net::client` interface with sub types for tcp and udp (and in the future, possibly other protocols)
 
