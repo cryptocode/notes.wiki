@@ -16,7 +16,7 @@ As a result, TCP support for the realtime network is currently under development
 * Protocol agnostic connection management.
 * Update existing tests and write new ones for new functionality.
 
-During designing and implementation, consider the possibility of new transports in the future such as quic and sctp.
+During designing and implementation, consider the possibility of new transports in the future, such as QUIC and SCTP.
 
 ### Consolidate networking code
 
