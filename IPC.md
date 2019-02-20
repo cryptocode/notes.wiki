@@ -50,8 +50,8 @@ The encoding is followed by two reserved zero-bytes. This allows for future exte
 Note that the request framing format does not include a length field - this is optionally placed in the respective payload formats. The reason is that some encoding might want to be "streamy", sending responses in chunks, or end in a special sentinel.
 
 ```
-LEGACY_RPC PAYLOAD ::= be32(length) JSON request
-RESPONSE ::= be32(length) JSON response
+LEGACY_RPC_PAYLOAD  ::= be32(length) JSON request
+LEGACY_RPC_RESPONSE ::= be32(length) JSON response
 ```
 
 In short, JSON requests and responses are 32-bit big-endian length-prefixed.
