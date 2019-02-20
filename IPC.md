@@ -39,7 +39,7 @@ A client must make IPC requests using the following framing:
 ```
 REQUEST  ::= HEADER PAYLOAD
 HEADER   ::= u8('N') ENCODING u8(0) u8(0)
-ENCODING ::= 1
+ENCODING ::= u8(1)
 PAYLOAD  ::= <encoding specific>
 ```
 
