@@ -30,7 +30,7 @@ On startup, the node will generate configuration options for IPC, one entry for 
 }
 ```
 
-Each transport also supports an experimental "io_threads" configuration value. If not present (default), the the node's IO event loop will be used. If a value is present, a separate event loop with N threads will be created for the transport. For certain transports, this may scale better on some systems.
+Each transport also supports an experimental "io_threads" configuration value. If not present (default), the node's IO event loop will be used. If a value is present, a separate event loop with N threads will be created for the transport. For certain transports, this may scale better on some systems.
 
 ## IPC request/response format
 
