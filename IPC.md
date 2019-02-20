@@ -37,7 +37,7 @@ Each transport also supports an experimental "io_threads" configuration value. I
 A client must make IPC requests using the following framing:
 
 ```
-REQUEST := HEADER PAYLOAD
+REQUEST  ::= HEADER PAYLOAD
 HEADER   ::= u8('N') ENCODING u8(0) u8(0)
 ENCODING ::= 1
 PAYLOAD  ::= <encoding specific>
@@ -45,7 +45,7 @@ PAYLOAD  ::= <encoding specific>
 
 Only one encoding currently exists, 1 = "legacy RPC".
 
-The encoding is follow by two reserved zero-bytes. This allows for future extensions, such as versioning and extended headers.
+The encoding is followed by two reserved zero-bytes. This allows for future extensions, such as versioning and extended headers.
 
 Note that the request framing format does not include a length field - this is optionally placed in the respective payload formats. The reason is that some encoding might want to be "streamy", sending responses in chunks, or end in a special sentinel.
 
@@ -53,3 +53,5 @@ Note that the request framing format does not include a length field - this is o
 LEGACY_RPC PAYLOAD ::= be32(length) JSON request
 RESPONSE ::= be32(length) JSON response
 ```
+
+In short, the JSON request and response are 32-bit big-endian length-prefixed.
