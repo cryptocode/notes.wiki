@@ -54,4 +54,4 @@ LEGACY_RPC PAYLOAD ::= be32(length) JSON request
 RESPONSE ::= be32(length) JSON response
 ```
 
-In short, the JSON request and response are 32-bit big-endian length-prefixed.
+In short, JSON requests and responses are 32-bit big-endian length-prefixed.
