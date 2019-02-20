@@ -4,7 +4,7 @@ As of v18, the Nano node exposes a low level IPC interface over which multiple f
 ## Transports 
 TCP and unix domain sockets are supported. Named pipes and shared memory may be supported in future releases.
 
-## Clients
+## IPC clients
 
 A demo web server written in Go is available at https://github.com/nanocurrency/rpc-go. This allows HTTP clients to make JSON requests via IPC, which is compatible with the existing format. The web server can communicate with a node over domain sockets or TCP.
 
