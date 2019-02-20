@@ -47,7 +47,7 @@ Only one encoding currently exists, 1 = "legacy RPC".
 
 The encoding is followed by two reserved zero-bytes. This allows for future extensions, such as versioning and extended headers.
 
-Note that the request framing format does not include a length field - this is optionally placed in the respective payload formats. The reason is that some encoding might want to be "streamy", sending responses in chunks, or end in a special sentinel.
+Note that the request framing format does not include a length field - this is optionally placed in the respective payload formats. The reason is that some encodings might want to be "streamy", sending responses in chunks, or end with a special sentinel.
 
 ```
 LEGACY_RPC_PAYLOAD  ::= be32(length) JSON request
