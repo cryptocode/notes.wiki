@@ -1,0 +1,91 @@
+# Overview
+With version v19, the Nano node offers notification of confirmed blocks over Websockets. This offers higher throughput over the old http callback, and does not have the file descriptor exhaustion issue that can occur on some systems under load.
+
+The http callback is still available and both mechansims can be used at the same time.
+
+## Configuration
+A new websocket child is added to config.json:
+
+```
+"node": {
+    "websocket": {
+        "enable": "true",
+        "port": "7078"
+    },
+}
+```
+
+## Subscribe and unsubscribe
+To subscribe to all confirmed blocks:
+
+```
+{
+	"action": "subscribe",
+	"topic": "confirmation"
+}
+```
+
+To unsubscribe:
+```
+{
+	"action": "unsubscribe",
+	"topic": "confirmation"
+}
+```
+
+Future versions may include account filtering and additional topics.
+
+### Optional acknowledgement
+All Websocket actions can request an acknowledgement.
+
+```
+{
+	"action": "subscribe", 
+	"topic": "confirmation", 
+	"ack": true,
+	"id": "optional unique id"
+}
+```
+
+If the subscription succeeds, the following message will be sent back (note that no message ordering is guaranteed)
+
+```
+{
+	"ack": "subscribe",
+	"time": "1552766057328",
+	"id": "optional unique id"
+}
+```
+
+## Sample result
+
+**Note the differences from the HTTP callback:**
+
+* The JSON received by the client contains a topic, event time (milliseconds since epoch) and the message itself. Future versions of the node may offer more topics, as well as filtering capabilities.
+* Subtype is part of block (if it's a state block)
+* There is no "is_send" property since "subtype" signifies the intent for state blocks.
+* The "block" contains proper JSON instead of an escaped string. This makes parsing easier.
+
+```
+{
+	"topic": "confirmation",
+	"time": "1552766057328",
+	"message": {
+	    "account": "xrb_16c4ush661bbn2hxc6iqrunwoyqt95in4hmw6uw7tk37yfyi77s7dyxaw8ce",
+	    "amount": "1000000000000000000000000",
+	    "hash": "3E746498A3DBF5DF9CB498E00B8C9B20769112498E35EF23B3C0EF46DCF192EA",
+	    "block": {
+	        "type": "state",
+	        "subtype": "send"
+	        "account": "xrb_16c4ush661bbn2hxc6iqrunwoyqt95in4hmw6uw7tk37yfyi77s7dyxaw8ce",
+	        "previous": "21EE146C2EAD2CA30D84C43A5EEF4BCEC90F103E45905F254336E8CF591330D3",
+	        "representative": "xrb_3dmtrrws3pocycmbqwawk6xs7446qxa36fcncush4s1pejk16ksbmakis32c",
+	        "balance": "135902000000000000000000000000",
+	        "link": "1942DE5E420129A193D51217C6E9CAFAFA38E1413E7C26F85D4825F37D029725",
+	        "link_as_account": "xrb_16c4ush661bbn2hxc6iqrunwoyqt95in4hmw6uw7tk37yfyi77s7dyxaw8ce",
+	        "signature": "CD585FC15C50BC589B9C41C5D632B26E1C66744E97DCEDA878342E10D2C219CD7BCF5F49117F29E94B6B1C8D85794DACE2CAE14D6E6C944167E7F381368CD208",
+	        "work": "466ac84fc9edd4b3"
+	    }
+    }
+}
+```
