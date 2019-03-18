@@ -4,7 +4,7 @@ With version v19, the Nano node offers notification of confirmed blocks over Web
 The http callback is still available and both mechansims can be used at the same time.
 
 ## Configuration
-A new websocket child is added to config.json:
+A new websocket entry is added to config.json:
 
 ```
 "node": {
@@ -61,10 +61,10 @@ If the subscription succeeds, the following message will be sent back (note that
 
 **Note the differences from the HTTP callback:**
 
+* The "block" contains proper JSON instead of an escaped string. This makes parsing easier.
 * The JSON received by the client contains a topic, event time (milliseconds since epoch) and the message itself. Future versions of the node may offer more topics, as well as filtering capabilities.
 * Subtype is part of block (if it's a state block)
 * There is no "is_send" property since "subtype" signifies the intent for state blocks.
-* The "block" contains proper JSON instead of an escaped string. This makes parsing easier.
 
 ```
 {
