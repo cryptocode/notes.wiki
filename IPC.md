@@ -55,3 +55,9 @@ LEGACY_RPC_RESPONSE ::= be32(length) JSON response
 ```
 
 In short, JSON requests and responses are 32-bit big-endian length-prefixed.
+
+## Connections and concurrency
+
+The legacy RPC encoding mirrors the HTTP request/reply RPC server.
+
+An IPC client must thus have only one request in flight at a time for each connection. A client can establish multiple connections in a connection pool and serve requests in a round-robin fashion to improve concurrency. The rpc-go shows how to do this.
