@@ -16,6 +16,8 @@ A new websocket entry is added to config.json:
 }
 ```
 
+With the above configuration, localhost clients should connect to `ws://[::1]:7078`
+
 ## Subscribe and unsubscribe
 To subscribe to all confirmed blocks:
 
