@@ -10,6 +10,7 @@ A new websocket entry is added to config.json:
 "node": {
     "websocket": {
         "enable": "true",
+        "address": "::1",
         "port": "7078"
     },
 }
