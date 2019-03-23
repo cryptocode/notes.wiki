@@ -1,10 +1,16 @@
-# Overview
-With version v19, the Nano node offers notification of confirmed blocks over Websockets. This offers higher throughput over the old http callback, and does not have the file descriptor exhaustion issue that can occur on some systems under load.
+# WebSocket Support
+_Version 19.0+_
 
-The http callback is still available and both mechansims can be used at the same time.
+The Nano node offers notification of confirmed blocks over Websockets. This offers higher throughput over the HTTP callback, and requires a single connection instead of one connection for every block.
+
+The HTTP callback is still available and both mechanisms can be used at the same time.
+
+# Example
+
+A sample client is available at https://github.com/cryptocode/nano-websocket-sample-nodejs/blob/master/index.js
 
 ## Configuration
-A new websocket entry is added to config.json:
+A new "websocket" entry is added to config.json:
 
 ```
 "node": {
@@ -39,7 +45,7 @@ To unsubscribe:
 Future versions may include account filtering and additional topics.
 
 ### Optional acknowledgement
-All Websocket actions can request an acknowledgement.
+All WebSocket actions can request an acknowledgement.
 
 ```
 {
@@ -50,7 +56,7 @@ All Websocket actions can request an acknowledgement.
 }
 ```
 
-If the subscription succeeds, the following message will be sent back (note that no message ordering is guaranteed)
+If the subscription succeeds, the following message will be sent back (note that no message ordering is guaranteed):
 
 ```
 {
@@ -64,7 +70,7 @@ If the subscription succeeds, the following message will be sent back (note that
 
 **Note the differences from the HTTP callback:**
 
-* The "block" contains proper JSON instead of an escaped string. This makes parsing easier.
+* The "block" contains JSON instead of an escaped string. This makes parsing easier.
 * The JSON received by the client contains a topic, event time (milliseconds since epoch) and the message itself. Future versions of the node may offer more topics, as well as filtering capabilities.
 * Subtype is part of block (if it's a state block)
 * There is no "is_send" property since "subtype" signifies the intent for state blocks.
