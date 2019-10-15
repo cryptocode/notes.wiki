@@ -1,0 +1,119 @@
+
+`WORK IN PROGRESS`
+
+# Nano API: Flatbuffers over IPC 
+
+This is a design proposal for establishing new internal and external APIs in the Nano node software.
+
+Flatbuffers is proposed instead of protobuf since the former uses less memory and is much faster. Like protobuf, flatbuffers has pros and cons compared to using a schemaless format like JSON.
+
+* Statically typed schema. This has a strict definition, but allows for decent schema evolution. Because it's statically typed, the message type is not serialized. This means the IPC protocol must first serialize the message type. With JSON, the message type is known through the endpoints and discriminator fields (in our case, the action field)
+* Much faster and memory efficient than json (https://google.github.io/flatbuffers/flatbuffers_benchmarks.html)
+* Streaming is possible
+* Flatbuffers (like protobuf) must compile the schema to generate (de)serializers, whereas JSON doesn't need a compilation step.
+
+## Scope
+
+- RPC 2.0 backbone
+- REST/WebSocket/JSON gateways
+- Process API
+
+Out of scope:
+
+- Schema definitions for RPC 2.0
+
+## Definitions
+An internal API is a set of messages communicated between node processes, such as the node and a wallet process. An external API is a set of messages meant for use by integrators. These should have extensive documentation and have a higher threshold for allowing breaking changes. Internal APIs can typically break between versions, since all executables are updated on each release. A process can use a mix of internal and public APIs.
+
+## Relation to RPC 2.0
+
+The proposed IPC changes would serve as the backbone for the planned RPC 2.0 refactoring. Combined with the REST/JSON gateway explained later, these changes allow clients to use proper JSON (as opposed to the ptree variation currently used, which is non-standard, slow and memory hungry)
+
+RPC 2.0 queries and responses will be specified as `flatbuffer` tables, and with the proposed REST/JSON gateway, messages can be translated automatically to and from JSON.
+
+## Required IPC enhancements
+
+### Encoding
+As of v20, the node's IPC mechanism offers a "legacy JSON" encoding which acts as a gateway to the RPC handler, along with a variation for executing unsafe commands.
+
+This proposals adds a third encoding: `0x03 - flatbuffers`.
+
+### Connection model
+
+The node is still the IPC server, whereas external processes are IPC clients. Both server and client initiated requests should be possible (see full-duplex messaging)
+
+### Full duplex messaging
+
+Full duplex messaging should supported, following a similar design to that of WebSockets. As an example, this enables the node to receive work requests from an external wallet through an unsolicited IPC message.
+
+However, request/reponse style calls are frequently the right programming model. The IPC api should offer a way to automatically pair up responses with requests.
+
+Possible API:
+
+```c++
+
+	ipc.request(..., [](nano::ipc::buffer reponse)
+	{
+		...
+	})
+
+
+```
+
+Internally, the IPC implementation can solve this using correlation ids in the messages.
+
+#### Keepalives
+
+An application-level keepalive message should be sent periodically both ways. This is required as TCP-level keepalives are not sufficient to keep a connection open on some network devices, and because it ensures that the process is actually able to respond to messages. This is similar to WebSocket ping/pong frames.
+
+## REST/JSON gateway
+
+Flatbuffer messages over IPC enable efficient messaging between node-related processes. However, integrators usually prefer dealing with REST calls exchanging JSON messages.
+
+With this proposal, the node will provide a REST endpoint which will automatically translate between JSON requests and flatbuffer messages used internally. Integrators interested in better performance and less memory use can opt to use the Nano IPC protocol directly.
+
+## WebSocket gateway
+
+Similar to the REST gateway, a WebSocket gateway can be provided.
+
+## Processes and the IPC Service model
+
+The node currently starts child processes in an ad-hoc manner in the node and wallet entry points. This leads to code duplication, and is quite fragile. For instance, if the node is killed, child processes linger. When the node restarts, it's unable to start child processes because they already have ports open. Using an IPC service model, it should be possible for child processes to automatically shut down if the host process is gone. It could also be configured to keep running and reconnect to the node when it's restarted.
+
+The node will contain a service manager configured using a TOML file that looks something like this:
+
+`config-services.toml`
+
+```toml
+[[service]]
+name=rpc
+path=nano-rpc-node
+
+[[service]]
+name=powserver
+path=/usr/bin/nano-pow-server
+
+# Communicate over the rest gateway instead of IPC
+type=rest
+
+# If the node doesn't respond in a timely fashion, shut down the process
+orphaned=shutdown
+```
+
+An "IPC Service" is a process adhering to the Nano IPC/Flatbuffers protocol. We can also evaluate if the REST gateway can be used, making it easier to add services. This would require a config flag, like what is done for the powserver in the example above.
+
+
+## Build system- and development process considerations
+
+Like protobuffers, flatbuffers requires a compilation step to generate C++ code for the node. The input is a schema describing the various requests and responses. 
+
+The compilation step can either be manual (if we check generated code into git) or automated in CMake.
+
+### Generated code
+
+We must decide whether or not to put generated files in the git repo or not. Both approaches are used and have pros and cons.
+
+Add to git:
+
++ Developers don't need the flatbuffer toolchain
+- Might get out of sync with schema
