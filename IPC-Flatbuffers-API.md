@@ -84,7 +84,7 @@ The node will contain a service manager configured using a TOML file that looks 
 
 `config-services.toml`
 
-```toml
+```text
 [[service]]
 name=rpc
 path=nano-rpc-node
