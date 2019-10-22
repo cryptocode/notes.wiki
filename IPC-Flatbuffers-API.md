@@ -9,6 +9,7 @@
 - REST gateway: ❌ 
 - WebSocket gateway: ❌ 
 - Full duplex IPC messaging: ❌ 
+- Internal process API: ❌ 
 
 # Nano API: Flatbuffers over IPC 
 
