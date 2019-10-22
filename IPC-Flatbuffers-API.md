@@ -2,7 +2,7 @@
 # Status
 
 - Integrate flatbuffers into the node: ✔️
-- New IPC encoding: ✔️ 
+- New IPC encoding type: ✔️ 
 - NodeJS test client framework to validate interoperability: ✔️ 
 - Implement an IPC handler that understands the flatbuffer encoding: *In progress*
 - REST gateway: ❌ 
