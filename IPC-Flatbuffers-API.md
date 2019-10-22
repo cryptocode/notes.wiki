@@ -6,11 +6,12 @@
 - NodeJS test client framework to validate interoperability: ✔️ 
 - Implement an IPC handler that understands the flatbuffer encoding: *In progress*
 - Auto-generate source files from schema in CMake: To be decided if we want this, or manual generation + check in generated source code
+- Internal process API: Schema proposal started. Must then implement node reconnect logic in external processes.
 - REST gateway: TODO 
 - WebSocket gateway: TODO
 - Full duplex IPC messaging: TODO
-- Programmers guide (flatbuffer docs are lacking in some areas): TODO
-- Internal process API: Schema proposal started. Must then implement node reconnect logic in external processes.
+- Programmer's guide (flatbuffer docs are lacking in some areas): TODO
+
 
 # Nano API: Flatbuffers over IPC 
 
