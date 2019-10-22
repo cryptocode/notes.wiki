@@ -9,7 +9,7 @@
 - REST gateway: ❌ 
 - WebSocket gateway: ❌ 
 - Full duplex IPC messaging: ❌ 
-- Internal process API: ❌ 
+- Internal process API: Schema proposal started. Must then implement node reconnect logic in external processes.
 
 # Nano API: Flatbuffers over IPC 
 
