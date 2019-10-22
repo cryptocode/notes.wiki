@@ -1,5 +1,13 @@
 
-`WORK IN PROGRESS`
+# Status
+
+- Integrate flatbuffers into the node: ✔️
+- New IPC encoding: ✔️ 
+- NodeJS test client framework to validate interoperability: ✔️ 
+- Implement an IPC handler that understands the flatbuffer encoding: *In progress*
+- REST gateway: ❌ 
+- WebSocket gateway: ❌ 
+- Full duplex IPC messaging: ❌ 
 
 # Nano API: Flatbuffers over IPC 
 
@@ -44,7 +52,7 @@ The node is still the IPC server, whereas external processes are IPC clients. Bo
 
 ### Full duplex messaging
 
-Full duplex messaging should supported, following a similar design to that of WebSockets. As an example, this enables the node to receive work requests from an external wallet through an unsolicited IPC message.
+Full duplex messaging should be supported, following a similar design to that of WebSockets. As an example, this enables the node to receive work requests from an external wallet through an unsolicited IPC message.
 
 However, request/reponse style calls are frequently the right programming model. The IPC api should offer a way to automatically pair up responses with requests.
 
