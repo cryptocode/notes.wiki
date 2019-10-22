@@ -5,6 +5,7 @@
 - New IPC encoding type: ✔️ 
 - NodeJS test client framework to validate interoperability: ✔️ 
 - Implement an IPC handler that understands the flatbuffer encoding: *In progress*
+- Auto-generate source files from schema in CMake: To be decided if we want this, or manual generation + check in generated source code
 - REST gateway: ❌ 
 - WebSocket gateway: ❌ 
 - Full duplex IPC messaging: ❌ 
