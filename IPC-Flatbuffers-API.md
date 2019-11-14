@@ -151,3 +151,19 @@ For instance, `throw nano::error(nano::error_rpc::invalid_balance);` will produc
 ```
 
 A generic message can also be thrown, in which case the error code is 1, e.g. `throw nano::error("Invalid block type");`
+
+### Building flatbuffer responses
+
+Flatbuffers has a very fast encoding scheme, but this comes at the cost of having to build object graphs in a specific way.
+
+The basic rule is that anything referenced by a builder must be created before the builder. In the example below, the TopRepresentativeBuilder references a nano address. This address string must be created before creating the builder.
+
+```
+auto addr = fbb->CreateString ("nano_1...");
+nano_api::TopRepresentativeBuilder builder (*fbb);
+builder.add_address (addr);
+
+create_response (builder);
+```
+
+All action handlers must finalize the root builder (the top-level object we send as the response) by calling `create_response`. This will wrap the response in a "response envelope" which contains the message type and a timestamp.
