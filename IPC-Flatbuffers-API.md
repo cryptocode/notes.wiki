@@ -129,3 +129,25 @@ Add to git:
 
 + Developers don't need the flatbuffer toolchain
 - Might get out of sync with schema
+
+## Implementation details
+
+### Error handling
+
+The action handlers use C++ exceptions to communicate errors, by throwing `nano::error` objects. The rationale for throwing nano::error is that it already knows how to convert between common error types used in the node (error_code, boost::error_code) and it's possible to set custom messages.
+
+Any error thrown from action handlers will be handled centrally to produce a common error response.
+
+For instance, `throw nano::error(nano::error_rpc::invalid_balance);` will produce something like this when using the JSON gateway: 
+
+```
+{
+    "message_type": "Error",
+    "message": {
+        "code": 24,
+        "message": "Invalid balance number"
+    }
+}
+```
+
+A generic message can also be thrown, in which case the error code is 1, e.g. `throw nano::error("Invalid block type");`
