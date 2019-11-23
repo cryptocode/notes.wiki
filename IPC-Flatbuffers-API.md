@@ -5,12 +5,19 @@
 - New IPC encoding type: ✔️ 
 - NodeJS test client framework to validate interoperability: ✔️ 
 - Implement an IPC handler that understands the flatbuffer encoding: *In progress*
+  - Use asio's scatter/gather API to avoid first moving the header+body to a vector
+- Define overall message structure: *In progress*
+  - Must be suitable for IPC, REST and WebSocket clients
+  - Basic proposal is to use an envelope/message approach where the envelope will minimally contain the message type. The WebSocket envelope would include a correlation ID as well. Request envelopes is a common extension point, allowing out-of-band info such as API keys (as HTTP headers are not available for IPC clients). Response envelopes may contain other out-of-band information, such as timing.
+- Error handling: TODO. Two parts to this: 
+  - Documentation: all actions should have well defined error responses
+  - Response: the envelope should have a consistent layout, probably an error message type, then an error object with code and message.
 - Auto-generate source files from schema in CMake: To be decided if we want this, or manual generation + check in generated source code
 - Internal process API: Schema proposal started. Must then implement node reconnect logic in external processes.
 - REST gateway: TODO 
 - WebSocket gateway: TODO
 - Full duplex IPC messaging: TODO
-- Programmer's guide (flatbuffer docs are lacking in some areas): TODO
+- Programmer's guide (Flatbuffers docs are lacking in some areas): TODO
 
 
 # Nano API: Flatbuffers over IPC 
