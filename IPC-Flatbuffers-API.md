@@ -13,7 +13,7 @@
   - Documentation: all actions should have well defined error responses
   - Response: the envelope should have a consistent layout, probably an error message type, then an error object with code and message.
 - Auto-generate source files from schema in CMake: To be decided if we want this, or manual generation + check in generated source code
-- Internal process API: Schema proposal started. Must then implement node reconnect logic in external processes.
+- Internal process API: Schema proposal [started](https://github.com/cryptocode/notes/wiki/IPC-Flatbuffers-API#processes-and-the-ipc-service-model). Must then implement node reconnect logic in external processes.
 - REST gateway: TODO 
 - WebSocket gateway: TODO
 - Full duplex IPC messaging: TODO
