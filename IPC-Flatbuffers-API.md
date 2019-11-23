@@ -161,7 +161,44 @@ A generic message can also be thrown, in which case the error code is 1, e.g. `t
 
 ### Building flatbuffer responses
 
-Flatbuffers has a very fast encoding scheme, but this comes at the cost of having to build object graphs in a specific way.
+Flatbuffers has a very fast encoding scheme, but this comes at the cost of having to build object graphs in a specific way. For IPC handlers where performance isn't critical, Flatbuffers offers a more convenient Object API.
+
+#### Object API alternative
+
+The generated object API produces classes with a "T" suffix.
+
+Sample response code:
+
+```
+    nano_api::KeepAliveT ka;
+    ka.sent = uint64_t (nano::milliseconds_since_epoch ());
+    ...
+
+    auto thing = std::make_unique<nano_api::ThingT> ();
+    thing->name = "name of the thing";
+    ka.things.push_back (std::move (thing));
+
+   create_response (nano_api::KeepAlive::Pack (*fbb, &ka));
+```
+
+The JSON mapping would be something like this:
+
+```
+{
+    "message_type": "KeepAlive",
+    "message": {
+        "sent": 1574533664334,
+        "things": [
+            {
+                "name": "name of the thing"
+            }
+        ]
+    }
+}
+```
+
+#### Builder alternative
+Using builders is the most efficient approach in terms of speed and memory consumption.
 
 The basic rule is that anything referenced by a builder must be created before the builder. In the example below, the TopRepresentativeBuilder references a nano address. This address string must be created before creating the builder.
 
