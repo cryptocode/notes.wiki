@@ -1,24 +1,36 @@
 
 # Status
 
+### Done
+
 - Integrate flatbuffers into the node: ✔️
 - New IPC encoding type: ✔️ 
-- NodeJS test client framework to validate interoperability: ✔️ 
-- Implement an IPC handler that understands the flatbuffer encoding: *In progress*
+- NodeJS test client framework to validate interoperability: ✔️
+- Auto-generate source files from schema in CMake: ✔️
+  - A dependency between FBS and generated header files is established using a custom command. When an FBS file is changed, recompiling the node will automatically regenerate the header files.
+- Implement an IPC handler that understands the flatbuffer encoding: ✔️
   - Use asio's scatter/gather API to avoid first moving the header+body to a vector
-- Define overall message structure: *In progress*
+
+### In progress
+
+- Define overall message structure:
   - Must be suitable for IPC, REST and WebSocket clients
   - Basic proposal is to use an envelope/message approach where the envelope will minimally contain the message type. The WebSocket envelope would include a correlation ID as well. Request envelopes is a common extension point, allowing out-of-band info such as API keys (as HTTP headers are not available for IPC clients). Response envelopes may contain other out-of-band information, such as timing.
-- Error handling: TODO. Two parts to this: 
+- Error handling:. Two parts to this: 
   - Documentation: all actions should have well defined error responses
   - Response: the envelope should have a consistent layout, probably an error message type, then an error object with code and message.
-- Auto-generate source files from schema in CMake: TODO
-- Internal process API: Schema proposal [started](https://github.com/cryptocode/notes/wiki/IPC-Flatbuffers-API#processes-and-the-ipc-service-model). Must then implement node reconnect logic in external processes.
-- REST gateway: TODO 
-- WebSocket gateway: TODO
-- Full duplex IPC messaging: TODO
-- Programmer's guide (Flatbuffers docs are lacking in some areas): TODO
 
+### Not started
+
+- REST gateway
+- WebSocket gateway
+  - Must support correlation IDs
+- Programmer's guide (Flatbuffers docs are lacking in some areas)
+
+### To be decided/unclear scope
+- Internal process API
+  - [Schema model](https://github.com/cryptocode/notes/wiki/IPC-Flatbuffers-API#processes-and-the-ipc-service-model). Would need to implement node reconnect logic in external processes.
+  - Full duplex IPC messaging. The would enable a model where the node is always the server, but the node could still initiate requests. An alternative is to leave this to the WebSocket gateway (but then every child process would need to be a WS client)
 
 # Nano API: Flatbuffers over IPC 
 
