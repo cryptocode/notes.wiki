@@ -3,9 +3,9 @@
 
 ### Done
 
-- Integrate flatbuffers into the node: ✔️
+- Integrate Flatbuffers into the node: ✔️
 - New IPC encoding type: ✔️ 
-- NodeJS test client framework to validate interoperability: ✔️
+- NodeJS test client framework to validate interoperability (scope is for internal testing only) ✔️
 - Auto-generate source files from schema in CMake: ✔️
   - A dependency between FBS and generated header files is established using a custom command. When an FBS file is changed, recompiling the node will automatically regenerate the header files.
 - Implement an IPC handler that understands the flatbuffer encoding: ✔️
