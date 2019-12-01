@@ -34,6 +34,7 @@
 - Internal process API
   - [Schema model](https://github.com/cryptocode/notes/wiki/IPC-Flatbuffers-API#processes-and-the-ipc-service-model). Would need to implement node reconnect logic in external processes.
   - Full duplex IPC messaging. The would enable a model where the node is always the server, but the node could still initiate requests. An alternative is to leave this to the WebSocket gateway (but then every child process would need to be a WS client)
+- Do we want authentication and authorization support? This would require SSL in combination with something like JWT. The upside is fine-grained access control to RPCs.
 
 # Nano API: Flatbuffers over IPC 
 
