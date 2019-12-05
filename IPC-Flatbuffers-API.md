@@ -20,11 +20,15 @@
 - Error handling:. Two parts to this: 
   - Documentation: all actions should have well defined error responses
   - Response: the envelope should have a consistent layout, probably an error message type, then an error object with code and message.
+- TOML config for Flatbuffers knobs, such as a message verification flag.
+
+- REST gateway
+  - RPC SSL support fixed ✔️
+  - Ideally we want a robust embedded web server which supports endpoints. The first iteration will reuse the HTTP server we have for RPC 1.0. However, persistent connections should be implemented as the current design of disconnecting after every request is inefficient and consumes file descriptors.
+
 
 ### Not started
 
-- REST gateway
-  - Ideally we want a robust embedded web server which supports endpoints. The first iteration should probably reuse the HTTP server we have for RPC 1.0. However, persistent connections should be implemented as the current design of disconnecting after every request is inefficient and consumes file descriptors.
 - WebSocket gateway
   - Hook into existing WebSocket server in the node. Differentiate from subscriptions either by message inspection or using an endpoint (if supported by raw tcp WS as opposed to HTTP upgrade requests)
   - Must support correlation IDs
