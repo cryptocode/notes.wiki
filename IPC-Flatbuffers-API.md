@@ -31,12 +31,13 @@
 
 ### Not started
 
-  - Must support correlation IDs
 - Programmer's guide (Flatbuffers docs are lacking in some areas)
 
 ### To be decided/unclear scope
 - WebSocket gateway
   - Hook into existing WebSocket server in the node. Differentiate from subscriptions either by message inspection or using an endpoint (if supported by raw tcp WS as opposed to HTTP upgrade requests)
+  - Must support correlation IDs
+
 - Internal process API
   - [Schema model](https://github.com/cryptocode/notes/wiki/IPC-Flatbuffers-API#processes-and-the-ipc-service-model). Would need to implement node reconnect logic in external processes.
   - Full duplex IPC messaging. The would enable a model where the node is always the server, but the node could still initiate requests. An alternative is to leave this to the WebSocket gateway (but then every child process would need to be a WS client)
