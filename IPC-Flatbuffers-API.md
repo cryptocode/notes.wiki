@@ -14,12 +14,14 @@
 
 ### In progress
 
+- Submit PR to Flatbuffers to fix empty-vector JSON serialization: 
+
 - Define overall message structure:
   - Must be suitable for IPC, REST and WebSocket clients
   - Basic proposal is to use an envelope/message approach where the envelope will minimally contain the message type. The WebSocket envelope would include a correlation ID as well. Request envelopes is a common extension point, allowing out-of-band info such as API keys (as HTTP headers are not available for IPC clients). Response envelopes may contain other out-of-band information, such as timing.
 - Error handling:. Two parts to this: 
-  - Documentation: all actions should have well defined error responses
-  - Response: the envelope should have a consistent layout, probably an error message type, then an error object with code and message.
+  - Documentation: all actions should have well-defined error responses. Can we generate from Flatbuffer source IDLs?
+  - Response: the envelope should have a consistent layout; an error message type, then an error object with code and message: ✔️
 - TOML config for Flatbuffers knobs, such as a message verification flag.
 
 - REST gateway
