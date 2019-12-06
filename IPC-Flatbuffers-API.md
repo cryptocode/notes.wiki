@@ -78,7 +78,7 @@ RPC 2.0 queries and responses will be specified as `flatbuffer` tables, and with
 ### Encoding
 As of v20, the node's IPC mechanism offers a "legacy JSON" encoding which acts as a gateway to the RPC handler, along with a variation for executing unsafe commands.
 
-This proposals adds a third encoding: `0x03 - flatbuffers`.
+This proposals adds two new encodings: `0x03 - flatbuffers` and `0x04 - flatbuffers_json`
 
 ### Connection model
 
