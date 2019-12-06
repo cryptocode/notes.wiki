@@ -11,6 +11,7 @@
 - Implement an IPC handler that understands the flatbuffer encoding: ✔️
   - Use asio's scatter/gather API to avoid first moving the header+body to a vector
 - An IPC action handler with support for both Flatbuffers builders (most efficient) and Flatbuffers Object API (more convenient): ✔️
+- TOML config for Flatbuffers knobs, such as a message verification flag.
 
 ### In progress
 
@@ -22,7 +23,6 @@
 - Error handling:. Two parts to this: 
   - Documentation: all actions should have well-defined error responses. Can we generate from Flatbuffer source IDLs?
   - Response: the envelope should have a consistent layout; an error message type, then an error object with code and message: ✔️
-- TOML config for Flatbuffers knobs, such as a message verification flag.
 
 - REST gateway
   - RPC SSL support fixed ✔️
@@ -31,12 +31,12 @@
 
 ### Not started
 
-- WebSocket gateway
-  - Hook into existing WebSocket server in the node. Differentiate from subscriptions either by message inspection or using an endpoint (if supported by raw tcp WS as opposed to HTTP upgrade requests)
   - Must support correlation IDs
 - Programmer's guide (Flatbuffers docs are lacking in some areas)
 
 ### To be decided/unclear scope
+- WebSocket gateway
+  - Hook into existing WebSocket server in the node. Differentiate from subscriptions either by message inspection or using an endpoint (if supported by raw tcp WS as opposed to HTTP upgrade requests)
 - Internal process API
   - [Schema model](https://github.com/cryptocode/notes/wiki/IPC-Flatbuffers-API#processes-and-the-ipc-service-model). Would need to implement node reconnect logic in external processes.
   - Full duplex IPC messaging. The would enable a model where the node is always the server, but the node could still initiate requests. An alternative is to leave this to the WebSocket gateway (but then every child process would need to be a WS client)
