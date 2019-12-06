@@ -3,14 +3,14 @@
 
 ### Done
 
-- Integrate Flatbuffers into the node: ✔️
-- New IPC encoding type: ✔️ 
-- NodeJS test client framework to validate interoperability (scope is for internal testing only) ✔️
-- Auto-generate source files from schema in CMake: ✔️
+- Integrate Flatbuffers into the node
+- New IPC encoding type
+- NodeJS test client framework to validate interoperability (scope is for internal testing only)
+- Auto-generate source files from schema in CMake
   - A dependency between FBS and generated header files is established using a custom command. When an FBS file is changed, recompiling the node will automatically regenerate the header files.
-- Implement an IPC handler that understands the flatbuffer encoding: ✔️
+- Implement an IPC handler that understands the flatbuffer encoding
   - Use asio's scatter/gather API to avoid first moving the header+body to a vector
-- An IPC action handler with support for both Flatbuffers builders (most efficient) and Flatbuffers Object API (more convenient): ✔️
+- An IPC action handler with support for both Flatbuffers builders (most efficient) and Flatbuffers Object API (more convenient)
 - TOML config for Flatbuffers knobs, such as a message verification flag.
 
 ### In progress
