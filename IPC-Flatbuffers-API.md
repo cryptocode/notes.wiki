@@ -12,10 +12,9 @@
   - Use asio's scatter/gather API to avoid first moving the header+body to a vector
 - An IPC action handler with support for both Flatbuffers builders (most efficient) and Flatbuffers Object API (more convenient)
 - TOML config for Flatbuffers knobs, such as a message verification flag.
+- Submit PR to Flatbuffers to fix empty-vector JSON serialization: https://github.com/google/flatbuffers/pull/5653
 
 ### In progress
-
-- Submit PR to Flatbuffers to fix empty-vector JSON serialization: 
 
 - Define overall message structure:
   - Must be suitable for IPC, REST and WebSocket clients
