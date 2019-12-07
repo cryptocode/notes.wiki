@@ -13,6 +13,7 @@
 - An IPC action handler with support for both Flatbuffers builders (most efficient) and Flatbuffers Object API (more convenient)
 - TOML config for Flatbuffers knobs, such as a message verification flag.
 - Submit PR to Flatbuffers to fix empty-vector JSON serialization: https://github.com/google/flatbuffers/pull/5653
+- RPC SSL support restored (broke some time during v19) ✔️
 
 ### In progress
 
@@ -24,11 +25,13 @@
   - Response: the envelope should have a consistent layout; an error message type, then an error object with code and message: ✔️
 
 - REST gateway
-  - RPC SSL support fixed ✔️
   - Ideally we want a robust embedded web server which supports endpoints. The first iteration will reuse the HTTP server we have for RPC 1.0. However, persistent connections should be implemented as the current design of disconnecting after every request is inefficient and consumes file descriptors (separate PR)
 
 
 ### Not started
+
+- Full duplex IPC messaging. The would enable a model where the node is always the server, but the node could still initiate requests. An alternative is to leave this to the WebSocket gateway (but then every child process would need to be a WS client)
+  - Useful for the wallet split, which will need pending notifications (polling is too slow)
 
 - Programmer's guide (Flatbuffers docs are lacking in some areas)
 
@@ -39,7 +42,6 @@
 
 - Internal process API
   - [Schema model](https://github.com/cryptocode/notes/wiki/IPC-Flatbuffers-API#processes-and-the-ipc-service-model). Would need to implement node reconnect logic in external processes.
-  - Full duplex IPC messaging. The would enable a model where the node is always the server, but the node could still initiate requests. An alternative is to leave this to the WebSocket gateway (but then every child process would need to be a WS client)
 - Do we want authentication and authorization support? This would require SSL in combination with something like JWT. The upside is fine-grained access control to RPCs.
 
 # Nano API: Flatbuffers over IPC 
