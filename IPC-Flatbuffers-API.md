@@ -14,6 +14,7 @@
 - TOML config for Flatbuffers knobs, such as a message verification flag.
 - Submit PR to Flatbuffers to fix empty-vector JSON serialization: https://github.com/google/flatbuffers/pull/5653
 - RPC SSL support restored (broke some time during v19) ✔️
+- Make IPC server shutdown/close gracefully (like was done with sockets) instead of risk failing with exceptions.
 
 ### In progress
 
