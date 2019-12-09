@@ -17,6 +17,7 @@
 
 ### In progress
 
+- Add strands to IPC server
 - Define overall message structure:
   - Must be suitable for IPC, REST and WebSocket clients
   - Basic proposal is to use an envelope/message approach where the envelope will minimally contain the message type. The WebSocket envelope would include a correlation ID as well. Request envelopes is a common extension point, allowing out-of-band info such as API keys (as HTTP headers are not available for IPC clients). Response envelopes may contain other out-of-band information, such as timing.
