@@ -15,28 +15,25 @@
 - Submit PR to Flatbuffers to fix empty-vector JSON serialization: https://github.com/google/flatbuffers/pull/5653
 - RPC SSL support restored (broke some time during v19) ✔️
 - Make IPC server shutdown/close gracefully (like was done with sockets) instead of risk failing with exceptions.
-
-### In progress
-
-- Add strands to IPC server
-- Define overall message structure:
-  - Must be suitable for IPC, REST and WebSocket clients
+- Define overall message structure
+  - Must be suitable for IPC, REST and possibly WebSocket clients
   - Basic proposal is to use an envelope/message approach where the envelope will minimally contain the message type. The WebSocket envelope would include a correlation ID as well. Request envelopes is a common extension point, allowing out-of-band info such as API keys (as HTTP headers are not available for IPC clients). Response envelopes may contain other out-of-band information, such as timing.
-- Error handling:. Two parts to this: 
-  - Documentation: all actions should have well-defined error responses. Can we generate from Flatbuffer source IDLs?
-  - Response: the envelope should have a consistent layout; an error message type, then an error object with code and message: ✔️
-
+  - Error handling: The envelope should have a consistent layout; an error message type, then an error object with code and message
 - REST gateway
   - Ideally we want a robust embedded web server which supports endpoints. The first iteration will reuse the HTTP server we have for RPC 1.0. However, persistent connections should be implemented as the current design of disconnecting after every request is inefficient and consumes file descriptors (separate PR)
   - Using namespaces in Flatbuffers IDL means messages names such as "accounts_History", which is not ideal. On option is to support injection of message type based on endpoint path. For instance `api/v2/accounts/History`
 
+### In progress
+
+- Add multi-writer queue and strands to the IPC server
+- Full duplex IPC messaging. Enables a model where the node is always the server, but the node can still initiate requests.
+  - Useful for the wallet split, which will need pending notifications (polling is too slow)
 
 ### Not started
 
-- Full duplex IPC messaging. The would enable a model where the node is always the server, but the node could still initiate requests. An alternative is to leave this to the WebSocket gateway (but then every child process would need to be a WS client)
-  - Useful for the wallet split, which will need pending notifications (polling is too slow)
-
-- Programmer's guide (Flatbuffers docs are lacking in some areas)
+- Documentation
+  - All actions should have well-defined error responses. Can we generate from Flatbuffer source IDLs?
+  - Some sort of programmer's guide for node coders (Flatbuffers docs are lacking in some areas)
 
 ### To be decided/unclear scope
 - WebSocket gateway
