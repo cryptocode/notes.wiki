@@ -3,7 +3,7 @@
 
 ### Done
 
-- Integrate Flatbuffers into the node
+- Integrate the Flatbuffers library into the node
 - New IPC encoding type
 - NodeJS test client framework to validate interoperability (scope is for internal testing only)
 - Auto-generate source files from schema in CMake
@@ -13,7 +13,7 @@
 - An IPC action handler with support for both Flatbuffers builders (most efficient) and Flatbuffers Object API (more convenient)
 - TOML config for Flatbuffers knobs, such as a message verification flag.
 - Submit PR to Flatbuffers to fix empty-vector JSON serialization: https://github.com/google/flatbuffers/pull/5653
-- RPC SSL support restored (broke some time during v19) ✔️
+- RPC SSL support restored (broke some time during v19)
 - Make IPC server shutdown/close gracefully (like was done with sockets) instead of risk failing with exceptions.
 - Define overall message structure
   - Must be suitable for IPC, REST and possibly WebSocket clients
@@ -28,6 +28,7 @@
 - Add multi-writer queue and strands to the IPC server
 - Full duplex IPC messaging. Enables a model where the node is always the server, but the node can still initiate requests.
   - Useful for the wallet split, which will need pending notifications (polling is too slow)
+- CMake on Windows need some work regarding auto-generation of source files
 
 ### Not started
 
@@ -48,7 +49,7 @@
 
 This is a design proposal for establishing new internal and external APIs in the Nano node software.
 
-Flatbuffers is proposed instead of protobuf since the former uses less memory and is much faster. Like protobuf, flatbuffers has pros and cons compared to using a schemaless format like JSON.
+Flatbuffers is proposed instead of protobuf since the former uses less memory and is much faster. Like protobuf, Flatbuffers has pros and cons compared to using a schemaless format like JSON.
 
 * Statically typed schema. This has a strict definition, but allows for decent schema evolution. Because it's statically typed, the message type is not serialized. This means the IPC protocol must first serialize the message type. With JSON, the message type is known through the endpoints and discriminator fields (in our case, the action field)
 * Much faster and memory efficient than json (https://google.github.io/flatbuffers/flatbuffers_benchmarks.html)
