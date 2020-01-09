@@ -22,12 +22,12 @@
 - REST gateway
   - Ideally we want a robust embedded web server which supports endpoints. The first iteration will reuse the HTTP server we have for RPC 1.0. However, persistent connections should be implemented as the current design of disconnecting after every request is inefficient and consumes file descriptors (separate PR)
   - Using namespaces in Flatbuffers IDL means messages names such as "accounts_History", which is not ideal. On option is to support injection of message type based on endpoint path. For instance `api/v2/accounts/History`
-
-### In progress
-
 - Add multi-writer queue and strands to the IPC server
 - Full duplex IPC messaging. Enables a model where the node is always the server, but the node can still initiate requests.
   - Useful for the wallet split, which will need pending notifications (polling is too slow)
+
+### In progress
+- Multi-writer and strands on ipc client as well
 - CMake on Windows need some work regarding auto-generation of source files
 
 ### Not started
