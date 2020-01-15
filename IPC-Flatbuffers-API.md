@@ -25,8 +25,6 @@
 - Add multi-writer queue and strands to the IPC server
 - Full duplex IPC messaging. Enables a model where the node is always the server, but the node can still initiate requests.
   - Useful for the wallet split, which will need pending notifications (polling is too slow)
-
-### In progress
 - Multi-writer and strands on ipc client as well
 - CMake on Windows need some work regarding auto-generation of source files
 
@@ -236,3 +234,42 @@ create_response (builder);
 ```
 
 All action handlers must finalize the root builder (the top-level object we send as the response) by calling `create_response`. This will wrap the response in a "response envelope" which contains the message type and a timestamp.
+
+# Permissions
+
+Sample file:
+
+```
+[[role]]
+id = "process_admin"
+allow = "api_service_stop"
+
+[[role]]
+id = "walletadmin"
+allow = "wallet_read, wallet_write"
+
+# Add some additional permissions to the default user
+# This is used when no credentials are given
+[[user]]
+allow = "wallet_seed_change, epoch_upgrade, wallet_read"
+
+# The default user can also be set to bare. That way, a node can be
+# exposed with a limited set of default permissions.
+#bare = true
+
+[[user]]
+id = "mywalletuser"
+# Inherit all the permissions from these roles
+roles = "process_admin, walletadmin"
+# Add additional permissions for this specific user
+allow = "wallet_seed_change, epoch_upgrade"
+#deny = "wallet_read"
+
+[[user]]
+id = "epoch-user"
+# Add specific permission for this user
+allow = "epoch_upgrade"
+# Do not inherit any default permissions. This is useful
+# for making users with a explicit set of minimum permissions.
+bare = true
+```
