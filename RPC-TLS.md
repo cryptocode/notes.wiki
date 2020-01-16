@@ -63,9 +63,11 @@ The Common Name **must** be unique and should be something descriptive, like "rp
 
 For efficiency reasons, the client certificate must be renamed to its subject hash (or use a softlink)
 
-`openssl x509 -in rpcuser1.cert.pem -noout -subject_hash`
+```
+openssl x509 -in rpcuser1.cert.pem -noout -subject_hash
  0fb8533c
-`ln -s rpcuser1.cert.pem 0fb8533c.0`
+ln -s rpcuser1.cert.pem 0fb8533c.0
+```
 
 Distribute the client certificate and key file to the RPC user.
 
