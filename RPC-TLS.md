@@ -1,14 +1,11 @@
 # Overview
-
-In order to use HTTPS (TLS), Nano must be built with the following cmake cache flag set to `ON` (use ccmake or CMake GUI):
-
-    NANO_SECURE_RPC
+The RPC server supports HTTPS (TLS), including optional client certificates. To enable TLS support, Nano must first be built with the `NANO_SECURE_RPC` cmake cache flag set to `ON` (use ccmake or CMake GUI).
 
 OpenSSL must be installed. When running cmake initially, you may need to set `-DOPENSSL_ROOT_DIR` as well, depending on your system.
 
 # Configuration
 
-The following config enables TLS (config-rpc.toml):
+The following section in `config-rpc.toml` enables TLS:
 
 ```
 [secure]
