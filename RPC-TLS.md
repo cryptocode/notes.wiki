@@ -1,5 +1,5 @@
 # Overview
-The RPC server supports HTTPS (TLS), including optional client certificates. To enable TLS support, Nano must first be built with the `NANO_SECURE_RPC` cmake cache flag set to `ON` (use ccmake or CMake GUI).
+The RPC server supports TLS to allow HTTPS requests, as well as optional client certificates. To enable TLS, Nano must first be built with the `NANO_SECURE_RPC` cmake cache flag set to `ON` (use ccmake or CMake GUI).
 
 OpenSSL must be installed. When running cmake initially, you may need to set `-DOPENSSL_ROOT_DIR` as well, depending on your system.
 
@@ -29,15 +29,16 @@ There are many ways to do this, but here we use openssl's `req` command to gener
 
 The passphrase must match the `server_key_passphrase` toml config setting. Pass `-nodes` if you don't want a password.
 
-openssl will now ask you for certification details. For the server cert, only **Common Name** is important. Make sure you set it to the fully qualified domain name _(which, for testing, you should add to your hosts file)_
-
-    Country Name (2 letter code) []:US
-    State or Province Name (full name) []:
-    Locality Name (eg, city) []:
-    Organization Name (eg, company) []:MyNanoRPCServer
-    Organizational Unit Name (eg, section) []:MyNanoThing
-    Common Name (eg, fully qualified host name) []:www.example.com
-    Email Address []:
+openssl will now ask you for certification details. For the server cert, only **Common Name** is important. Make sure you set it to the fully qualified domain name. While testing, you should add this domain name to your hosts file.
+```
+Country Name (2 letter code) []:US
+State or Province Name (full name) []:
+Locality Name (eg, city) []:
+Organization Name (eg, company) []:MyNanoRPCServer
+Organizational Unit Name (eg, section) []:MyNanoThing
+Common Name (eg, fully qualified host name) []:www.example.com
+Email Address []:
+```
 
 We also need to generate a Diffie-Hellman params file:
 
@@ -51,7 +52,7 @@ If a directory is specified in `client_certs_path`, only clients with trusted cl
 
 By trusted, we mean any client with a client certificate that's also installed in `client_certs_path`.
 
-Revoking access is a simple matter of removing the client certificate file on the server side.
+Revoking access can be done by removing the client certificate file from the node.
 
 ## Generate and install client certificates
 Repeat the following process for each client/user you want to grant access:
@@ -60,7 +61,7 @@ Repeat the following process for each client/user you want to grant access:
 
 The Common Name **must** be unique and should be something descriptive, like "rpc.user.1"
 
-For efficiency reasons, the client cert must be renamed to its subject hash (or use a softlink)
+For efficiency reasons, the client certificate must be renamed to its subject hash (or use a softlink)
 
 `openssl x509 -in rpcuser1.cert.pem -noout -subject_hash`
  0fb8533c
@@ -79,16 +80,16 @@ Add this hostname to your hosts file if it's different from the machine hostname
 
 ## Make a call
 
-Create a raw json POST request to `https://www.example.com:7076` with the following body:
+Create a POST request to `https://www.example.com:7076` with the following body:
 ```
-    {  
-        "action": "block_count"  
-    }
+{  
+    "action": "block_count"  
+}
 ```
 
 If you get an error, check the node log file. Make sure the client certificates are installed. 
 
-## Other clients
+## Single PEM file
 
 Some clients may want a single PEM file:
 
