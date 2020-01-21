@@ -149,7 +149,7 @@ All action handlers must finalize the root builder (the top-level object we send
 
 # Permissions
 
-See [IPC Permissions]
+See https://github.com/cryptocode/notes/wiki/IPC-Authorization
 
 # Status
 
