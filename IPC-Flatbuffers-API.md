@@ -149,50 +149,7 @@ All action handlers must finalize the root builder (the top-level object we send
 
 # Permissions
 
-For testing IPC without caring about permissions, this gives access to everything:
-
-```toml
-[[user]]
-allow = "unrestricted"
-```
-
-A more elaborate sample:
-
-```
-[[role]]
-id = "process_admin"
-allow = "api_service_stop"
-
-[[role]]
-id = "walletadmin"
-allow = "wallet_read, wallet_write"
-
-# Add some additional permissions to the default user
-# This is used when no credentials are given
-[[user]]
-allow = "wallet_seed_change, epoch_upgrade, wallet_read"
-
-# The default user can also be set to bare. That way, a node can be
-# exposed with a limited set of default permissions.
-#bare = true
-
-[[user]]
-id = "mywalletuser"
-# Inherit all the permissions from these roles
-roles = "process_admin, walletadmin"
-# Add additional permissions for this specific user
-allow = "wallet_seed_change, epoch_upgrade"
-#deny = "wallet_read"
-
-[[user]]
-id = "epoch-user"
-# Add specific permission for this user
-allow = "epoch_upgrade"
-# Do not inherit any default permissions. This is useful
-# for making users with a explicit set of minimum permissions.
-bare = true
-```
-
+See [IPC Permissions]
 
 # Status
 
