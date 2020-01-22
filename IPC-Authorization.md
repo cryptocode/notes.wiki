@@ -20,7 +20,7 @@ curl --header "Nano-Api-Key:mywalletuser" --insecure -d \
    '{ "account": "nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3"}' \
    https://www.example.com:7076/api/v2/AccountWeight
 ```
-This uses https, and the --insecure is there because the node's certificate in this example is self-signed.
+This uses https (which the node supports through a build option), and the --insecure is there because the node's certificate in this example is self-signed.
 
 Using an envelope instead of the AccountWeight endpoint:
 
