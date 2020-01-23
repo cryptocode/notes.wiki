@@ -87,6 +87,9 @@ The envelope allows additional information to be sent, such as credentials:
 }
 ```
 
+### Large requests
+While somewhat less convenient, this envelope approach is desirable for very large requests, because the node doesn't need to copy the message into an envelope.
+
 # Flatbuffers mapping
 
 Here's the corresponding message definitions for the AccountWeight request and response types:
