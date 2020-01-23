@@ -1,6 +1,6 @@
 # IPC 2.0 - RPC gateway
 
-The RPC gateway automatically translates between Flatbuffers- and JSON messages over HTTP.
+The RPC gateway automatically translates between Flatbuffers- and JSON messages over HTTP. The request and response is standard JSON.
 
 _The examples below assumes the node is compiled with TLS support. If not, replace https with http. If using TLS with a self-signed certificate, add --insecure to curl commands._
 
