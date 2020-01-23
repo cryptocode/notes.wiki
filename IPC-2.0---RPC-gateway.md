@@ -71,7 +71,7 @@ If the message name (AccountWeight in this case) is missing from the path, an en
 }
 ```
 
-The above is similar to using the "action" in RPC 1.0. The main difference is that the message itself is always placed in a "message" property.
+The above is similar to using the "action" property in RPC 1.0. The main difference is that the message itself is always placed in a "message" property.
 
 The envelope allows additional information to be sent, such as credentials:
 
