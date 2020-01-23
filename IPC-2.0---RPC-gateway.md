@@ -45,7 +45,7 @@ The message_type is always Error if a call fails:
 
 The "time" property is milliseconds since unix epoch when the message was produced on the server.
 
-## Relation to WebSocket response structure
+#### Relation to WebSocket response structure
 
 The "message" and "time" properties of the response envelope is exactly the same as in WebSockets (https://docs.nano.org/integration-guides/advanced/#websocket-support) Instead of "message_type", WebSockets use "topic". This structure should help simplify clients using both HTTP and WebSockets.
 
