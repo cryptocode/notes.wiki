@@ -7,7 +7,7 @@ _The examples below assumes the node is compiled with TLS support. If not, repla
 ## Making calls without a message envelope
 A message envelope is a way to tell the server which message type is sent, as well as other information such as credentials.
 
-For HTTP clients, it's convenient to call the message endpoint _without_ an envelope. They do so by appending the message name (using uppercase CamelCase) to the path:
+For HTTP clients, it's convenient to send messages _without_ an envelope. They do so by appending the message name (using uppercase CamelCase) to the path:
 
 POST to https://www.example.com:7076/api/v2/AccountWeight
 ```
@@ -43,7 +43,7 @@ The message_type is always Error if a call fails:
 }
 ```
 
-The "time" property is milliseconds since unix epoch.
+The "time" property is milliseconds since unix epoch when the message was produced on the server.
 
 ### Headers
 
