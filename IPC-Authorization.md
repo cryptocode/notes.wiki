@@ -1,4 +1,3 @@
-# IPC Authorization
 _Permission settings is a work in progress, and their exact definition and defaults will be part of RPC 2.0._
 
 With IPC 2.0, the Nano node offers an authorization system.
