@@ -88,7 +88,7 @@ The envelope allows additional information to be sent, such as credentials:
 ```
 
 ### Large requests
-While somewhat less convenient, this envelope approach is desirable for very large requests, because the node doesn't need to copy the message into an envelope.
+While somewhat less convenient, the envelope approach is desirable for very large requests, because the node doesn't need to copy the message into an envelope.
 
 # Flatbuffers mapping
 
