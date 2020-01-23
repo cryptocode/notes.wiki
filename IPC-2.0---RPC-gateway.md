@@ -59,7 +59,7 @@ The correlation header is Nano-Correlation-Id, which can be an arbitrary string.
 
 ## Making calls with message envelopes
 
-If the message name (AccountWeight in this case) is missing from the path, an envelope will be expected which tells the node about the message type.
+If the message name is missing from the path, an envelope will be expected which tells the node about the message type.
 
 `POST to https://www.example.com:7076/api/v2`
 ```json
@@ -94,13 +94,13 @@ Here's the corresponding message definitions for the AccountWeight request and r
 ```
 /** Returns the voting weight for the given account */
 table AccountWeight {
-	/** A nano_ address */
-	account: string (required);
+    /** A nano_ address */
+    account: string (required);
 }
 
 /** Response to AccountWeight */
 table AccountWeightResponse {
-	/** Voting weight as a decimal number*/
-	voting_weight: string (required);
+    /** Voting weight as a decimal number*/
+    voting_weight: string (required);
 }
 ```
