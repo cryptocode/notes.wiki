@@ -107,3 +107,17 @@ table AccountWeightResponse {
     voting_weight: string (required);
 }
 ```
+
+# Parsing errors
+
+Any problems with the JSON request will be reported with error details:
+
+```
+{
+    "message_type": "Error",
+    "message": {
+        "code": 1,
+        "message": "Invalid message format: 3: 2: error: required field is missing: account in AccountWeight"
+    }
+}
+```
