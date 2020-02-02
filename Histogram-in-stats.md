@@ -1,4 +1,4 @@
-Below is a few notes related to the histogram stats proposal for the Nano node.
+Below is a few notes related to the histogram PR for the Nano node.
 
 In addition to a counter, any stat can have an associated histogram. Separate stats can be created
 for histogram purposes, such as `vote_byhash_histogram`, or a histogram can be attached
@@ -8,7 +8,7 @@ to an existing stat, like `confirm_req`.
 
 Histograms should be defined in the `nano::stat` constructor by calling `define_histogram`.
 
-Example:
+Examples:
 
 ```C++
 // Uniform histogram, total range 12, and 12 bins (each bin width 1)
@@ -27,11 +27,11 @@ These can then be updated using `update_histogram`:
 // Add 1 to the bin representing a 4-item vbh
 stats.update_histogram(type::vote, detail::confirm_ack, dir::in, 4, 1)
 
-// Adds 5 to the second bin where 17 falls
+// Add 5 to the second bin where 17 falls
 stats.update_histogram(type::vote, detail::something, dir::in, 17, 5)
 
-// Also add 3 to the last bin as the histogram clamps. You can also add a final 
-// bin with maximum end value to effectively prevent this.
+// Add 3 to the last bin as the histogram clamps. You can also add a final bin 
+// with maximum end value to effectively prevent this.
 stats.update_histogram(type::vote, detail::log, dir::out, 1001, 3)
 ```
 
