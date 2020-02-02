@@ -14,7 +14,7 @@ Examples:
 // Uniform histogram, total range 12, and 12 bins (each bin width 1)
 define_histogram (type::vote, detail::confirm_ack, dir::in, {1,13}, 12);
 
-// Specific bins with ranges [1,4], [5,19], [20,99]
+// Specific bins with intervals [1,4] [5,19] [20,99]
 define_histogram (type::vote, detail::something, dir::out, {1,5,20,100});
 
 // Logarithmic bins matching half-open intervals [1..10) [10..100) [100 1000)
@@ -37,7 +37,7 @@ stats.update_histogram(type::vote, detail::log, dir::out, 1001, 3)
 
 ## RPC stats output
 
-The output of a histogram contains all bins, with range, value and time of last update. Even entries with a zero value is emitted so that tools can choose to display the ranges anyway.
+The output of a histogram contains all bins, with interval, value and time of last update. Even entries with a zero value is emitted so that tools can choose to display the intervals anyway.
 
 ```json
 ...
