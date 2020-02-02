@@ -125,3 +125,5 @@ The output of a histogram contains all bins, with interval, value and time of la
 ...
 ```
 
+## Future enhancements
+Support automatic log distribution of bins, and labels for intervals.
