@@ -11,7 +11,7 @@ Histograms should be defined in the `nano::stat` constructor by calling `define_
 Examples:
 
 ```C++
-// Uniform histogram, total range 12, and 12 bins (each bin width 1)
+// Uniform histogram, total range 12, and 12 bins (each bin has width 1)
 define_histogram (type::vote, detail::confirm_ack, dir::in, {1,13}, 12);
 
 // Specific bins with intervals [1,4] [5,19] [20,99]
