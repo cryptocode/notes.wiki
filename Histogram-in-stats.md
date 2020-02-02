@@ -1,5 +1,3 @@
-# Histogram support
-
 Below is a few notes related to the histogram stats proposal for the Nano node.
 
 In addition to a counter, any stat can have an associated histogram. Separate stats can be created
