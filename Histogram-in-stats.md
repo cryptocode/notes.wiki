@@ -1,4 +1,4 @@
-Below is a few notes related to the [histogram PR](https://github.com/nanocurrency/nano-node/pull/2532) for the Nano node.
+A few notes related to the [histogram PR](https://github.com/nanocurrency/nano-node/pull/2532)
 
 In addition to a counter, any stat can have an associated histogram. Separate stats can be created
 for histogram purposes, such as `vote_byhash_histogram`, or a histogram can be attached
@@ -37,7 +37,7 @@ stats.update_histogram(type::vote, detail::log, dir::out, 1001, 3)
 
 ## RPC stats output
 
-The output of a histogram contains all bins, with interval, value and time of last update. Even entries with a zero value is emitted so that tools can choose to display the intervals anyway.
+The RPC "stats" output for a histogram contains all bins, with interval, value and time of last update. Even entries with a zero value is emitted so that tools can choose to display the intervals anyway.
 
 ```json
 ...
