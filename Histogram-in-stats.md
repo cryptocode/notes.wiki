@@ -1,4 +1,4 @@
-Below is a few notes related to the histogram PR for the Nano node.
+Below is a few notes related to the [histogram PR](https://github.com/nanocurrency/nano-node/pull/2532) for the Nano node.
 
 In addition to a counter, any stat can have an associated histogram. Separate stats can be created
 for histogram purposes, such as `vote_byhash_histogram`, or a histogram can be attached
