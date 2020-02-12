@@ -86,3 +86,11 @@ allow = "epoch_upgrade"
 # for making users with an explicit set of minimum permissions.
 bare = true
 ```
+
+# Reload config
+
+The access file can be reloaded without restarting the node or wallet. For the node:
+
+`killall -SIGHUP nano_node`
+
+(actual syntax depends on OS)
