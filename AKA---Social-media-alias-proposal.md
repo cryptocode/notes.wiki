@@ -125,6 +125,8 @@ Even with an read-only API, it may make sense to require wallets/services to use
 
 It's username@service
 
+The UX is that people start typing and the wallet does live queries. Maybe it consults a local cache first, that depends on wallet. Most of the time, the service part doesn't come into play, except to display it for completeness.
+
 For email, it's just the actual email address, with full domain as the service. I don't think it's confusing to use emails here, the context is looking up by email, not sending email.
 
 For twitter, it's username@twitter
