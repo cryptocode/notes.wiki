@@ -6,7 +6,7 @@ _This is a brain dump of some thoughts I had on an alias system. I discussed the
 
 AKA is a proposal for an open source, community-driven service that associate email, Twitter, FB, GH and other well-known services to Nano accounts, and possibly other crypto currency accounts in the future. 
 
-With a strong fuzzy search feature and social platform integration in wallets to grab profile images and names, I think this could provide a great user experience. As a bonus, it's quite easy to implement.
+With a strong fuzzy search feature and integrations in wallets to grab profile images and names, I think this could provide a great user experience. As a bonus, it's quite easy to implement.
 
 I realize that a centralized service like this is controversial, but I do think there are significant advantages to being able to
 send and receive from "social network accounts". The social media giants already deal with name squatting and other issues, so
