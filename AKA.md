@@ -12,7 +12,7 @@ The social media giants already deal with name squatting and other issues, so th
 
 # UX - HOW TO REGISTER
 
-**This is conceptually similar to how KeyBase makes you prove ownership.**
+**This is conceptually similar to how Keybase makes you prove ownership.**
 
 Registration could work something like this:
 
@@ -29,6 +29,8 @@ Examples:
 **Twitter**: Send token to a bot (or NanoTipBot if the author wants to support this)
 
 **Github**: Create a repository with the same name as the token (or something less stupid)
+
+**Reddit**: Generate a link that the user clicks on. Very easy, and other sites may support this approach (Keybase uses it). Behind the scenes, this posts to registration subreddit which a bot picks up.
 
 etc
 
