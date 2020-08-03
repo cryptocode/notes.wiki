@@ -91,6 +91,7 @@ alias: string ("something@gmail.com" or "BillGates")
 account: string ("nano_...")
 type: int (1=email, 2=twitter, etc)
 description: string (optional)
+signature: blob (optional, used for verified mappings)
 ```
 
 Everything is public information, so there's nothing to encrypt here.
@@ -123,6 +124,8 @@ Example with a many-to-many mapping. I guess billy runs an Antique store on the 
 ```
 
 That's the whole API :D We can add put/delete functionality to allow registration/removal to happen from wallets, but I think initially it's nice to have a read-only API to reduce the attack surface. Registration/deregistration can happen on aka.io initially.
+
+Longer term, however, having registration from wallets have a huge benefit: the wallet can provide a signature over the alias->account mapping immediately. Such mappings would show up with a Verified badge.
 
 Even with an read-only API, it may make sense to require wallets/services to use api keys. That way the alias queries can be throttled if necessary.
 
@@ -182,3 +185,15 @@ The database is ultra simple, and API failover and database backups should be ea
 - DDOS handling? At least querying is lightweight, and we can do decent throttling if api keys are added.
 
 - What else?
+
+
+# ATTACKS
+
+Account replacement: Hack AKA server and replace account mappings.
+
+Mitigation: Allow mappings to be signed with the account prvkey. Wallets could verify this.
+Signing could be done at a later stage, in supporting wallets or using a downloadable tool.
+
+These accounts could show up with a "Verifed" badge in wallets.
+
+AKA could provide an /api/v1/sign endpoint for wallets. UX would be "Verify my alias". The wallet has the private key, so it can sign the mappings.
