@@ -6,13 +6,11 @@ With a strong fuzzy search feature and social platform integration in wallets to
 
 - "Also known as"
 
-AKA is a proposal for an open source, community-driven service that associate email, Twitter, FB, GH and other well-known services to Nano accounts, and possibly other crypto currency accounts in the future.
-
-It think it would be easy to use, and quite easy to implement.
+AKA is a proposal for an open source, community-driven service that associate email, Twitter, FB, GH and other well-known services to Nano accounts, and possibly other crypto currency accounts in the future. It think it would be easy to use, and quite easy to implement.
 
 I realize that a centralized service like this is controversial, but I do think there are significant advantages to being able to
 send and receive from "social network accounts". The social media giants already deal with name squatting and other issues, so
-this would be a pure mapping/query service.
+this would be a pure mapping/query service. Who knows, it could potentially encourage deeper integrations by platforms if Nano takes off.
 
 # HOW TO REGISTER
 
