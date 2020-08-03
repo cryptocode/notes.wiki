@@ -125,7 +125,7 @@ Even with an read-only API, it may make sense to require wallets/services to use
 
 It's username@service
 
-For email, it's just the actual email address, with full domain as the service.
+For email, it's just the actual email address, with full domain as the service. I don't think it's confusing to use emails here, the context is looking up by email, not sending email.
 
 For twitter, it's username@twitter
 
