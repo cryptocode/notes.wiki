@@ -10,24 +10,29 @@ With a strong fuzzy search feature and integrations in wallets to grab profile i
 
 The social media giants already deal with name squatting and other issues, so this would be a pure mapping/query service. Who knows, it could potentially encourage deeper integrations by platforms if Nano takes off.
 
-# HOW TO REGISTER
+# UX - HOW TO REGISTER
 
-You can associate multiple nano_ addresses with multiple social network and email addresses. In other words, there's a many-to-many relationship. Rationale later.
-
-**This is pretty similar to how KeyBase makes you prove ownership.**
+**This is conceptually similar to how KeyBase makes you prove ownership.**
 
 Registration could work something like this:
 
-**E-mail**: Go to aka.io and add your email. Add an optional account description. Then pay X Nano from the address you want to associate with the email. Finally, click on the confirmation link in the email.
+1. User goes to `aka.io/register` where a QR code is displayed (or a payment processor).
 
-**Twitter**: Go to aka.io and add your Twitter handle. Add an optional account description. Then pay X Nano from the address you want to associate with Twitter.
-You will get a DM from "akabot". Reply with "ok". At least conceptually, NanoTipBot could do this too - it's already out there.
+2. User pays with the account he wants an alias for. He can also enter an account description.
 
-**Github**: Go to aka.io and add your github username. Add an optional account description. Then pay X Nano from the address you want to associate with Github.
-Create a repository with the same name as your nano_ address (or something less stupid)
+3. After payment, a token is presented (probably just a GUID), along with instructions for all supported social platforms/e-mail.
 
+Examples:
 
-etc, etc, etc
+**E-mail**: Send email to register@aka.io with token in subject
+
+**Twitter**: Send token to a bot (or NanoTipBot if the author wants to support this)
+
+**Github**: Create a repository with the same name as the token (or something less stupid)
+
+etc
+
+You can associate multiple nano_ addresses with multiple social network and email addresses. In other words, there's a many-to-many relationship. Rationale later.
 
 # REGISTERING BY PAYING
 
