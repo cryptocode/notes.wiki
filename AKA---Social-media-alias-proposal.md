@@ -143,17 +143,19 @@ UX wise, the _service_ part is toned down visually, but eligible.
 
 I think this spells out nicely. "Send 1 Nano to somethingsomething at twitter"
 
-Some people have really long and awkward Twitter account names. Too bad, but they can use email or facebook or whatever insteadl, or in addition.
+Some people have really long and awkward Twitter account names. Too bad, but they can use email or facebook or whatever instead, or in addition.
 
-When asking for money, you fully qualify with the service you picked. Like a hair dresser telling you to "send 10 Nano to finecut@twitter"
+When asking for money, you fully qualify with the service you picked. Like a hair dresser telling you to "send 10 Nano to finecut@twitter".
 
-There will be phising attempts, but that's the same with other solutions, like making a similar looking domain on opencap. At least here the service part is decided by AKA, there's no mechanism to register "@tw1tter"
+There will be phising attempts, but that's the same with other solutions, like making a similar looking domain on opencap. At least here the service part is decided by AKA, there's simply no mechanism to register "@tw1tter"
 
 # BUT IT'S NOT DECENTRALIZED!
 
-Users get to pick a social platform of their choice. All the name squatting and other policy handling is already done by Twitter, Google and other supported services. I think that's important, and we get it for free.
+Users get to pick one or several social platforms of their choice. All the name squatting and other policy handling is already done by Twitter, Google and other supported services. I think that's important, and we get it for free.
 
-All AKA does it provide a way to make the mapping, along with a retrieval API. The important part is that it's open source and community driven. REST endpoints will always be somewhat centralized and I think that's fine for a service like this, especially if it's community driven.
+There's no reliance on OAuth or any other third-party API for querying, but a wallet may add that to grab profile info.
+
+All AKA does it provide a way to make the mapping, along with a retrieval API. The important part is that it's open source and community driven. REST endpoints will always be somewhat centralized and I think that's fine for a service like this, especially if it's owned by the community.
 
 # LONGEVITY, SECURITY and BACKUPS
 
@@ -164,7 +166,9 @@ I think these facts help:
 1. It's an uncomplicated design
 2. It would be open source
 3. It would be community driven
-4. With small payments to help fund service/node/NanoCenter, there's incentive to keep it going
+4. With small payments to help fund service/node/NanoCenter, there's incentive to keep it going.
+
+The database is ultra simple, and API failover and database backups should be easy to implement.
 
 # CHALLENGES
 
