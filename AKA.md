@@ -1,3 +1,5 @@
+_This is a brain dump of some thoughts I had on an alias system a couple of years ago. It was never fleshed out because Nanode aliases and the Canoe alias proposal happened. More recently OpenCAP has become a great option. A wallet can support multiple alias systems of course. Moreover, OpenCAP could probably be one of the supported platforms. All of this clearly needs more thought, but sharing in case someone finds it interesting._
+
 # AKA
 
 - "Also known as"
@@ -73,7 +75,7 @@ If the node goes down, normal wallet operations are not affected, only registrat
 
 This approach doesn't depend on any sort of social media API, except maybe during registration. So if Twitter or GMail is down, AKA still works for querying.
 
-The API relies on querying an "aliasmap" table. This is an extremely simple table, but we do want to allow wildcard searching.
+The API relies on querying an "alias_map" table. This is an extremely simple table, but we do want to allow wildcard searching.
 It should be easy to add replication and failover.
 
 # SCHEMA
@@ -178,5 +180,3 @@ The database is ultra simple, and API failover and database backups should be ea
 - DDOS handling? At least querying is lightweight, and we can do decent throttling if api keys are added.
 
 - What else?
-
-_This is just a brain dump of some thoughts I had on an alias system a couple of years ago, but it was never fleshed out because Nanode aliases and the Canoe alias proposal happened. More recently OpenCAP has become a great option. A wallet can support multiple alias systems of course. Moreover, OpenCAP could probably be one of the supported platforms._
