@@ -68,7 +68,7 @@ when searching. Otherwise it's just the account.
 # UPTIME CONSIDERATIONS
 
 A Nano node is needed for registration of new aliases (to pick up payments to prove account ownership), but it's not used for querying.
-If the node goes down, normal wallet operations are not affected, only registration of new mappings.
+If the node goes down, normal wallet operations are not affected, only registration of new mappings. The alternative is to outsource this to a payment processor.
 
 This approach doesn't depend on any sort of social media API, except maybe during registration. So if Twitter or GMail is down, AKA still works for querying.
 
