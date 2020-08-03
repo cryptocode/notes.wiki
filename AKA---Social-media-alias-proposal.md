@@ -16,7 +16,7 @@ this would be a pure mapping/query service. Who knows, it could potentially enco
 
 You can associate multiple nano_ addresses with multiple social network and email addresses. In other words, there's a many-to-many relationship. Rationale later.
 
-This is pretty similar to how KeyBase makes you prove ownership.
+**This is pretty similar to how KeyBase makes you prove ownership.**
 
 Registration could work something like this:
 
