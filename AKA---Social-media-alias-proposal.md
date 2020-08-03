@@ -16,6 +16,8 @@ this would be a pure mapping/query service. Who knows, it could potentially enco
 
 You can associate multiple nano_ addresses with multiple social network and email addresses. In other words, there's a many-to-many relationship. Rationale later.
 
+This is pretty similar to how KeyBase makes you prove ownership.
+
 Registration could work something like this:
 
 **E-mail**: Go to aka.io and add your email. Add an optional account description. Then pay X Nano from the address you want to associate with the email. Finally, click on the confirmation link in the email.
