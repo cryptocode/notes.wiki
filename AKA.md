@@ -94,7 +94,7 @@ description: string (optional)
 signature: blob (optional, used for verified mappings)
 created: timestamp
 last_update: timestamp
-last_update_reason: timestamp
+last_update_reason: int
 ```
 
 Everything is public information, so there's nothing to encrypt here.
