@@ -89,6 +89,7 @@ id: a sequence or guid
 realm: int (1=nano, may support others in the future)
 alias: string ("something@gmail.com" or "BillGates")
 account: string ("nano_...")
+confirmed: bool (TRUE=user has confirmed social account. If FALSE, this alias is not returned in queries.)
 type: int (1=email, 2=twitter, etc)
 description: string (optional)
 signature: blob (optional, used for verified mappings)
