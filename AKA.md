@@ -92,6 +92,9 @@ account: string ("nano_...")
 type: int (1=email, 2=twitter, etc)
 description: string (optional)
 signature: blob (optional, used for verified mappings)
+created: timestamp
+last_update: timestamp
+last_update_reason: timestamp
 ```
 
 Everything is public information, so there's nothing to encrypt here.
