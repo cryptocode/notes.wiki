@@ -45,9 +45,9 @@ etc
 
 You can associate multiple nano_ addresses with multiple social network and email addresses. In other words, there's a many-to-many relationship. Rationale later.
 
-# REGISTERING BY PAYING
+## REGISTERING BY PAYING
 
-When registering, I propose requiring something like $0.5 worth of Nano when registering.
+If we want the funding aspect, under option 2 when registering, requiring something like $0.5 worth of Nano when registering. Option 1 would likely just be a donation option.
 
 If we don't want the funding aspect, we can just ask for something like 1 raw.
 
