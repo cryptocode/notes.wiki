@@ -16,7 +16,7 @@ The social media giants already deal with name squatting and other issues, so th
 
 ## Option 1
 
-Wallets sign the mappings using an input message like "service+username+nano account", emits a POST to aka. The platform-specific confirmation is then awaited, such as an email or message to a bot. The message will include the signature.
+Wallets sign the mappings using an input message like "service+username+nano account", emits a POST to aka. The platform-specific confirmation is then awaited, such as an email or message to a bot. The message will include the token (could simply be the signature in this option)
 
 The benefit is that everything happens in the wallet and the mapping gets signed right away instead of optionally.
 Downside is no enforcement of funding (pay to register), but if anyone wants to implement this service, they can ask for funding and wallets can implement that as an option upon registration.
