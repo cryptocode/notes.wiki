@@ -14,6 +14,15 @@ The social media giants already deal with name squatting and other issues, so th
 
 **This is conceptually similar to how Keybase makes you prove ownership.**
 
+## Option 1
+
+Wallets sign the mappings using an input message like "service+username+nano account", emits a POST to aka. The platform-specific confirmation is then awaited, such as an email or message to a bot. The message will include the signature.
+
+The benefit is that everything happens in the wallet and the mapping gets signed right away instead of optionally.
+Downside is no enforcement of funding (pay to register), but if anyone wants to implement this service, they can ask for funding and wallets can implement that as an option upon registration.
+
+## Option 2
+
 Registration could work something like this:
 
 1. User goes to `aka.io/register` where a QR code is displayed (or a payment processor).
@@ -22,7 +31,7 @@ Registration could work something like this:
 
 3. After payment, a token is presented (probably just a GUID), along with instructions for all supported social platforms/e-mail.
 
-Examples:
+## Examples
 
 **E-mail**: Send email to register@aka.io with token in subject
 
