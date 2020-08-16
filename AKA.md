@@ -202,7 +202,7 @@ The database is ultra simple, and API failover and database backups should be ea
 
 Account replacement: Hack AKA server and replace account mappings.
 
-Mitigation: Allow mappings to be signed with the account prvkey. Wallets could verify this.
+Mitigation: Allow mappings to be signed with the account prvkey. Wallets could verify this. Option 1 provides this by design.
 Signing could be done at a later stage, in supporting wallets or using a downloadable tool.
 
 These accounts could show up with a "Verifed" badge in wallets.
