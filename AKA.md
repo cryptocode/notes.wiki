@@ -136,11 +136,9 @@ Example with a many-to-many mapping. I guess billy runs an Antique store on the 
 ]
 ```
 
-That's the whole API :D We can add put/delete functionality to allow registration/removal to happen from wallets, but I think initially it's nice to have a read-only API to reduce the attack surface. Registration/deregistration can happen on aka.io initially.
+That's the whole API :D We can add put/delete functionality to allow registration/removal to happen from wallets, but I think initially it's nice to have a read-only API to reduce the attack surface. Option 1 requires an updating API though.
 
-Longer term, however, having registration from wallets have a huge benefit: the wallet can provide a signature over the alias->account mapping immediately. Such mappings would show up with a Verified badge.
-
-Even with an read-only API, it may make sense to require wallets/services to use api keys. That way the alias queries can be throttled if necessary.
+Even with a read-only API, it may make sense to require wallets/services to use api keys. That way the alias queries can be throttled if necessary.
 
 # Alias format
 
