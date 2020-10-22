@@ -139,7 +139,7 @@ periodically checks confirmed balance and pending on tracked accounts.
 ## May I get multiple notifications?
 
 A notification is sent only once per subscription. However, if an external system subscribes again (on the same or another connection), another 
-notification will be sent if confirmed funds still matches the minimum.
+notification will be sent if confirmed funds are still above the minimum.
 
 ## Requirements
 
