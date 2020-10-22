@@ -176,6 +176,6 @@ a payment has been made below the requested minimum. This should probably be a s
 message type to help prevent confusion in the external system (such as recording the
 partial amount as a full payment)
 
-- Support block-handoff and track hash of send block rather than account?
+- Could potentially support block-handoff and track confirmation of the send block rather than account/amount. This idea is explained here: https://forum.nano.org/t/new-state-block-design/892/17
 
 - Add unit tests
