@@ -163,8 +163,8 @@ External system requirements:
 
 - Rather than relying on complicated guaranteed-delivery message queuing,
 the external system should simply keep subscribing to the payment until the minimum
-amount is reached. When a notification is received, the external system should do the proper
-accounting and ignore further notifications (e.g. due to bugs in either system)
+amount is reached (within the timeout that makes sense for the system). 
+- When a notification is received, the external system should do the proper accounting and ignore further notifications (e.g. due to bugs in either system)
 
 - The external system should obviously not send funds from a tracked account before 
 internal accounting of the payment is completed.
