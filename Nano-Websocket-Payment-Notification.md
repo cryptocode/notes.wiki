@@ -1,11 +1,13 @@
+# Nano Websocket Payment Notification
+
 This is a proposal for Websocket-based payment notifications. 
 
 It seeks to handle all the intricacies of the common new-account-per-payment use-case. The message format and workflow should be general enough to support future payment tracking policies.
 
 ## Prototype
-A working prototype is available here: https://github.com/cryptocode/raiblocks/commit/baaeeb6c87583cf87ea325b8ad8c46aa021db272.patch
+A working prototype is available here: https://github.com/cryptocode/raiblocks/commit/b0b3fee0bac9e2922bf8d6bdedeeb221c5dfab93.patch
 
-Download the patch and run `git apply baaeeb6c87583cf87ea325b8ad8c46aa021db272.patch`, rebuild node or wallet, then run with Websockets enabled in config.
+Download the patch and run `git apply b0b3fee0bac9e2922bf8d6bdedeeb221c5dfab93.patch`, rebuild node or wallet, then run with Websockets enabled in config.
 
 <sub>In case of merge conflicts as the prototype gets out of sync with node development, try checking out ccdbda748c7bc3c43e15da3e6a41243edbfd29be from the develop branch and apply the patch</sub>
 
