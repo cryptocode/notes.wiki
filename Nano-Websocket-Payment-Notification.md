@@ -176,4 +176,6 @@ a payment has been made below the requested minimum. This should probably be a s
 message type to help prevent confusion in the external system (such as recording the
 partial amount as a full payment)
 
+- Support block-handoff and track hash of send block rather than account?
+
 - Add unit tests
