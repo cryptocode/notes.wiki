@@ -1,5 +1,3 @@
-# Nano Websocket Payment Notification
-
 This is a proposal for Websocket-based payment notifications. 
 
 It seeks to handle all the intricacies of the common new-account-per-payment use-case. The message format and workflow should be general enough to support future payment tracking policies.
@@ -29,7 +27,7 @@ The payment subscription takes care of all these cases through a simple API.
 The example below connects to the local node and immediately starts tracking an account.
 
 Once at least 5 raw are confirmed sent to the tracked account, a notification is sent to the Websocket client. This will automatically
-remove the tracking. The tracking is also automatically removed if the timeout is reached before sufficient funds
+remove the tracking from the node. The tracking is also automatically removed if the timeout is reached before sufficient funds
 have been sent. A real system might use a timer and retry a few times - the node handles subscribing to the same account multiple times.
 
 ```js
@@ -92,7 +90,7 @@ All amounts are in raw.
 
 Note that `total_balance` is simply the sum of `balance` and `pending`. 
 
-**In most cases, this is the field an external system should use, as it doesn't matter if the funds are pending or received (confirmed sends are irreversible)**
+**In most cases, `total_balance` is the field an external system should use, as it doesn't matter if the funds are pending or received (confirmed sends are irreversible)**
 
 If funds have been received through a receive state block (automatically or manually), the field `balance` will be populated and confirmation height and hash will be available:
 
