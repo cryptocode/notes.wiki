@@ -184,7 +184,7 @@ If payments below the minimum amount are made, messages with topic `partial_paym
 
 When the block policy is used, the notification also include the tracked block hash. Since it's possible that other transactions happens on the account, the balance, pending and total_balance may all differ from the ledger at the time when the original send block was created. It's up to the external system to do proper accounting (specifically, it should already know the amount and hash of the tracked block, which is what matters in this scenario)
 
-**It is highly recommended that the send block is created according to https://docs.nano.org/integration-guides/key-management/#send-transaction**
+**If creating the send block manually rather than receiving it from a wallet (a feature not yet supported by wallets), it is highly recommended that the block is created according to https://docs.nano.org/integration-guides/key-management/#send-transaction**
 
 ### Error response
 
