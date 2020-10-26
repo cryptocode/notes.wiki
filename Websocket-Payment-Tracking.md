@@ -186,6 +186,8 @@ When the block policy is used, the notification also include the tracked block h
 
 **If creating the send block manually rather than receiving it from a wallet (a feature not yet supported by wallets), it is highly recommended that the block is created according to https://docs.nano.org/integration-guides/key-management/#send-transaction**
 
+The `id` field is optional and can be used for any payment subscription to correlate both valid responses and error responses.
+
 ### Error response
 
 An error message will be sent if the subscription is invalid. Verification includes minimum amount > 0, account format and non-zero timeouts.
