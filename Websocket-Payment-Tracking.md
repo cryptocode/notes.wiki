@@ -235,6 +235,8 @@ notification will be sent if confirmed funds are still above the minimum (for th
 
 Since wss:// is currently not supported, the external system endpoint should either be local or communicate with the node over a secured connection, such as using nginx as a reverse proxy to add wss capabilities. Without this, MITM attacks are conceivable. In most cases, the payment tracking "client" should be a properly secured payment processing server which in turn serve clients.
 
+(Note: wss support is being worked on)
+
 ## Requirements
 
 Design requirements:
@@ -258,4 +260,4 @@ External system requirements:
 the external system should simply keep subscribing to the payment until the minimum
 amount is reached (within a timeout that makes sense for the system)
 - When a notification is received, the external system should do proper accounting and ignore duplicate notifications (e.g. due to bugs in either system)
-- The external system must not not send funds from a tracked account until internal accounting of the payment is completed.
+- The external system must not send funds from a tracked account until internal accounting of the payment is completed.
