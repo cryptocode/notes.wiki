@@ -31,7 +31,7 @@ The proposal collapses these steps into a Websocket subscription.
 
 ## Example
 
-The nodejs script below connects to the local node and immediately starts tracking an account.
+The nodejs script below connects to the local node and immediately starts tracking an account. While the example tracks only one account, any number of accounts can be tracked simultaneously.
 
 Once at least 14 Nano are confirmed sent to the tracked account, a notification is sent to the Websocket client. This will automatically remove the tracking from the node. The tracking is also automatically removed if the timeout is reached before sufficient funds have been sent. A real system might use a timer and retry a few times - the node handles subscribing to the same account multiple times.
 
