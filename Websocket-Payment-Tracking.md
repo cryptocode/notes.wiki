@@ -7,14 +7,15 @@ where currently a mix of block confirmation callbacks and RPC calls are used.
 
 Two policies are supported:
 
-1. Single-use accounts. This is where a system picks a unique
-account and awaits sufficient total balance. Partial payment notifications are supported.
+1. Single-use accounts. This is where a system picks a unique account and awaits sufficient total balance. Partial payment notifications are supported.
 
 2. Block hand-off. In this case, a wallet signs a send block and hands it over to a payment processor, perhaps
 through a QR code/callback address, or NFC. If the amount and destination account are correct, the block is handed
 to the Websocket, which publishes it to the network. Once the block is confirmed, the payment notification is sent. This idea is explained in https://forum.nano.org/t/new-state-block-design/892/17
 
-In both cases, the API is a single Websocket subscription which then awaits the payment notification.
+In both cases, the API is a Websocket subscription which then awaits the payment notification.
+
+**Multiple such subscriptions can be in flight at the same time, and mixing policies are allowed.**
 
 ## Rationale
 
