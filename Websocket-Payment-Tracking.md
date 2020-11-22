@@ -244,7 +244,7 @@ Design requirements:
 - Notification only on confirmed fund availability. That is, all sends (whether received or not) must
 be confirmed.
 - Allow multiple payments until minimum is reached. An interesting use-case is splitting a bill - the `payment` notification
-is sent only when enough funds are sent, otherwise `partial_payment` is sent. Another use-case is if the user makes a mistake and sends insufficient funds - the user can send more funds later.
+is sent only when enough funds are sent, otherwise `partial_payment` is sent. Another use-case is if the user makes a mistake and sends insufficient funds - the user can send more funds later. Bill splitting can also be implemented with block hand-off by requesting payment multiple times; the PoS backend can do the necessary accounting to relate the payments if necessary (say, to produce a single receipt)
 - External systems must be able to subscribe to the same payment account multiple times to retry/extend timeout.
 - No persistent storage requirements in the node.
 - No configuration beyond enabling Websockets.
