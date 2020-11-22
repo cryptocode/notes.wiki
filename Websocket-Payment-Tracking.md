@@ -234,9 +234,7 @@ notification will be sent if confirmed funds are still above the minimum (for th
 
 ## Security considerations
 
-Since wss:// is currently not supported, the external system endpoint should either be local or communicate with the node over a secured connection, such as using nginx as a reverse proxy to add wss capabilities. Without this, MITM attacks are conceivable. In most cases, the payment tracking "client" should be a properly secured payment processing server which in turn serve clients.
-
-(Note: wss support is being worked on)
+Until wss:// [gets supported by the node](https://github.com/nanocurrency/nano-node/pull/3032), the external system endpoint should either be local or communicate with the node over a secured connection, such as using nginx as a reverse proxy to add wss capabilities. Without this, MITM attacks are conceivable. In most cases, the payment tracking "client" should be a properly secured payment processing server which in turn serve clients.
 
 ## Requirements
 
