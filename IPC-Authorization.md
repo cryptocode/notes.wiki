@@ -94,3 +94,18 @@ The access file can be reloaded without restarting the node or wallet. For the n
 `killall -SIGHUP nano_node`
 
 (actual syntax depends on OS)
+
+# Error response
+
+Example response when the API user lacks sufficient permissions:
+
+```json
+{
+  "time": 1631189995819,
+  "message_type": "Error",
+  "message": {
+    "code": 3,
+    "message": "Access denied"
+  }
+}
+```
