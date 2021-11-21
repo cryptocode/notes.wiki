@@ -490,7 +490,7 @@ See [Ian Ashdown's nice newsgroup post](http://groups.google.com/groups?q=revers
 
 * * *
 
-### <a name="#CountBitsFromMSBToPos">Count bits set (rank) from the most-significant bit upto a given position</a>
+### <a name="CountBitsFromMSBToPos">Count bits set (rank) from the most-significant bit upto a given position</a>
 
 The following finds the the rank of a bit, meaning it returns the sum of bits that are set to 1 from the most-signficant bit downto the bit at the given position.
 
@@ -515,7 +515,7 @@ Juha JÃ¤rvi sent this to me on November 21, 2009 as an inverse operation to the 
 
 * * *
 
-### <a name="#SelectPosFromMSBRank">Select the bit position (from the most-significant bit) with the given count (rank)</a>
+### <a name="SelectPosFromMSBRank">Select the bit position (from the most-significant bit) with the given count (rank)</a>
 
 The following 64-bit code selects the position of the r<sup>th</sup> 1 bit when counting from the left. In other words if we start at the most significant bit and proceed to the right, counting the number of bits set to 1 until we reach the desired rank, r, then the position where we stop is returned. If the rank requested exceeds the count of bits set, then 64 is returned. The code may be modified for 32-bit or counting from the right.
 
@@ -621,7 +621,7 @@ The method above takes around 4 operations, but only works on bytes.
 
 * * *
 
-### <a name="#ParityMultiply">Compute parity of word with a multiply</a>
+### <a name="ParityMultiply">Compute parity of word with a multiply</a>
 
 The following method computes the parity of the 32-bit value in only 8 operations using a multiply.
 
@@ -1585,7 +1585,7 @@ Paul Messmer suggested the fast pretest improvement on October 2, 2004\. Juha JÃ
 
 * * *
 
-### <a name="#ValueInWord">Determine if a word has a byte equal to n</a>
+### <a name="ValueInWord">Determine if a word has a byte equal to n</a>
 
 We may want to know if any byte in a word has a specific value. To do so, we can XOR the value to test with a word that has been filled with the byte values in which we're interested. Because XORing a value with itself results in a zero byte and nonzero otherwise, we can pass the result to `haszero`.
 
